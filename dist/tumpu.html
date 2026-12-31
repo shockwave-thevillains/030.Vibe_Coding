@@ -417,6 +417,19 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .tiga-aktif .hidup-3d:active { cursor: grabbing; }
 .tiga-aktif .pita-ubin:hover .hidup-3d, .tiga-aktif .paket-panel:hover .hidup-3d { transform: none; filter: none; }
 
+/* halter besar 3D di seksi langkah */
+.langkah-gambar { position: relative; min-height: 420px; background-image: linear-gradient(#e0dbcf 1px, transparent 1px), linear-gradient(90deg, #e0dbcf 1px, transparent 1px); background-size: 48px 48px; }
+.langkah-petunjuk { display: none; position: absolute; left: 20px; bottom: 16px; font-size: .78rem; color: var(--abu); }
+.tiga-aktif .langkah-gambar.hidup-3d { opacity: 1; cursor: pointer; }
+.tiga-aktif .langkah-gambar.hidup-3d > svg { opacity: 0; }
+.tiga-aktif .langkah-gambar.hidup-3d .langkah-petunjuk { display: block; }
+.langkah-daftar li::before { transition: background .3s, color .3s; }
+.tiga-aktif .langkah-daftar li:first-child::before { background: none; color: inherit; }
+.tiga-aktif .langkah-daftar li.aktif::before { background: var(--hitam); color: var(--putih); }
+.langkah-daftar li { transition: opacity .3s; }
+.tiga-aktif .langkah-daftar li:not(.aktif) { opacity: .55; }
+@media (max-width: 900px) { .langkah-gambar { min-height: 300px; } }
+
 </style>
 </head>
 <body>
@@ -1106,8 +1119,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 <!-- ============ LANGKAH ============ -->
 <section class="langkah" id="langkah">
-  <figure class="langkah-gambar">
+  <figure class="langkah-gambar" data-halter>
     <svg viewBox="0 0 420 300"><rect width="420" height="300" fill="url(#kisi)"/><use href="#il-halter"/></svg>
+    <figcaption class="langkah-petunjuk">Gulir untuk merakit. Ketuk halter untuk membongkarnya lagi.</figcaption>
   </figure>
   <div class="langkah-teks">
     <h2>Empat langkah sampai angkatan pertama.</h2>

@@ -54,6 +54,12 @@ garis tepi, dan siluet hitam, dengan aksen merah tua.
   di posisinya sendiri (scissor). Baru dibuat saat kotak 3D pertama terlihat,
   hanya menggambar yang terlihat, pixel ratio dibatasi 1,5 untuk ponsel.
   "Kurangi gerakan" di sistem membuat benda diam kecuali diseret.
+- `js/halter3d.js`: halter besar di seksi "Empat langkah". Saat digulir,
+  piringan yang terpencar (gaya sketsa berarsir) meluncur ke batang satu per satu,
+  lalu bahannya berubah menjadi karet hitam, pegangan merah, dan kerah krom.
+  Nomor langkah ikut menyala sesuai progres. Ketuk halter untuk membongkar dan
+  merakit ulang. Benda di pita dan kartu paket merenggang (terbongkar) saat
+  disentuh kursor atau diseret.
 - `js/vendor/three/`: three.js **0.172.0** (MIT) disalin ke repo, jadi tidak
   bergantung pada CDN.
 

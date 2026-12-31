@@ -112,7 +112,7 @@ Panel kiri = percakapan Claude Code, panel kanan = browser pratinjau
 | 4 | Kartu harga | Harian Rp45.000, Bulanan Rp275.000, Dua Sisi Rp495.000 | Kartu putih/merah/hitam, ikon dalam lingkaran putus-putus, arsiran sudut (pola garis diagonal), "Rp" kecil di atas angka besar, tombol bar penuh di bawah |
 | 5 | Teks gulir | "Badan yang dilatih juga perlu dirawat..." | Kata-kata menebal satu per satu saat digulir (*scroll-linked reveal*) + ilustrasi rak berlabel "Palang" |
 | 6 | Detail paket | Panel per paket: ilustrasi, deskripsi, grid 2×2 (Masuk gym, Kelas grup, Cek tubuh, Konsultasi gizi), harga, tombol | Sel grid diarsir untuk penekanan, label hitam di pojok kiri atas |
-| 7 | Langkah | "Empat langkah sampai angkatan pertama." | Daftar bernomor + ilustrasi barbel besar berarsir dengan aksen merah |
+| 7 | Langkah | "Empat langkah sampai angkatan pertama." | Daftar bernomor + halter 3D yang dirakit saat digulir: piringan bergaya sketsa berarsir meluncur ke batang, lalu bahannya berubah menjadi karet hitam dengan pegangan merah dan kerah krom; kamera ikut berputar sedikit |
 | 8 | Jam buka | "Buka sekarang, sampai 22.00." | Garis waktu 06.00–22.00 dengan **titik merah = jam sekarang** (JavaScript), tabel jadwal, lokasi + tombol peta |
 | 9 | FAQ + formulir | "Masih ada yang mengganjal?" | Akordeon (`+`/`×`), formulir bertab (Jadi anggota / Ikut kelas / Tanya layanan) yang menyusun pesan lalu membuka **WhatsApp** (`wa.me/<nomor>?text=...`) |
 | 10 | Footer | "Raknya sudah berdiri. Tinggal kamu." + kolom tautan + kontak | Latar hitam, ilustrasi gym garis putih, **wordmark raksasa** "RANGKA" menumpuk ilustrasi |
@@ -229,6 +229,7 @@ Pemetaan teknik RANGKA → TUMPU:
 |---|---|
 | Satu file HTML dengan aset base64 | `tools/bundel.py` → `dist/tumpu.html` + `dist/tumpu-situs.zip` |
 | Foto hitam-putih di hero | Ilustrasi vektor atlet mengangkat barbel (`il-atlet`), gaya foto studio: cahaya tepi, arsiran, butiran, vinyet |
+| Halter 3D dirakit saat digulir, sketsa berubah jadi bahan asli | `js/halter3d.js`: piringan meluncur satu per satu, shader mencampur sketsa dan karet/krom, nomor langkah menyala sesuai progres |
 | Benda 3D bergaya sketsa di pita (kartu, kunci loker, piringan) | three.js langsung (`js/tiga.js`): satu renderer bersama, shader arsiran, garis tepi, bisa diseret; cadangan SVG di `assets/3d/` |
 | `ikon.py` (gambar ikon lewat skrip) | `tools/gambar_vektor.py` menggambar ilustrasi lewat skrip dan mengekspor semuanya ke `assets/ilustrasi/*.svg` |
 | `terang.py` / `foto2.py` (olah foto) | `tools/olah_foto.py`, opsional kalau ingin memakai foto |

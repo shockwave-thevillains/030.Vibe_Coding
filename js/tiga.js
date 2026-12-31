@@ -13,8 +13,9 @@
 // - Kalau WebGL tidak ada atau modul gagal dimuat, gambar SVG tetap tampil.
 import * as THREE from "./vendor/three/three.module.min.js";
 import { WARNA, bangunBenda } from "./benda3d.js";
+import { buatHalter } from "./halter3d.js";
 
-const kotak = Array.from(document.querySelectorAll("[data-3d]"));
+const kotak = Array.from(document.querySelectorAll("[data-3d], [data-halter]"));
 if (kotak.length && adaWebGL()) siapkan();
 
 function adaWebGL() {
@@ -109,6 +110,10 @@ function jalankan() {
   for (const [nama, buat] of Object.entries(pembuat)) {
     const { grup, kamera } = buat();
     hiasi(grup);
+    // untuk efek bongkar saat disentuh: simpan posisi asal tiap bagian
+    const pusat = new THREE.Box3().setFromObject(grup).getCenter(new THREE.Vector3());
+    grup.children.forEach((c, i) => { c.userData.asal = c.position.clone(); c.userData.urutan = i; });
+    grup.userData.pusat = pusat.applyMatrix4(grup.matrixWorld.clone().invert());
     const pivot = new THREE.Group();
     pivot.add(grup);
     const scene = new THREE.Scene();
@@ -117,7 +122,7 @@ function jalankan() {
     const cam = new THREE.PerspectiveCamera(20 / zoom, 1, 0.1, 100);
     cam.position.set(jarak * 0.55, tinggi, jarak);
     cam.lookAt(0, 0, 0);
-    model[nama] = { scene, pivot, cam };
+    model[nama] = { scene, pivot, cam, grup };
   }
 
   const kurangiGerak = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -130,11 +135,21 @@ function jalankan() {
 
   document.querySelectorAll("[data-3d]").forEach((el, i) => {
     if (!model[el.dataset["3d"]]) return;
-    keadaan.set(el, { dasar: 0, putar: 0, fase: i * 1.7, miring: 0, seret: null, hover: false, kec: 0 });
+    keadaan.set(el, { dasar: 0, putar: 0, fase: i * 1.7, miring: 0, seret: null, hover: false, kec: 0, bongkar: 0 });
     el.classList.add("hidup-3d");
     io.observe(el);
     pasangInteraksi(el);
   });
+  // halter besar dengan animasi rakit yang mengikuti gulir
+  const elHalter = document.querySelector("[data-halter]");
+  const halter = elHalter ? buatHalter(THREE, dpr) : null;
+  const langkah = Array.from(document.querySelectorAll(".langkah-daftar li"));
+  let progres = 0, progresTampil = 0, rakitUlang = 0;
+  if (halter) {
+    elHalter.classList.add("hidup-3d");
+    io.observe(elHalter);
+    elHalter.addEventListener("click", () => { rakitUlang = 1; minta(); });
+  }
   document.documentElement.classList.add("tiga-aktif");
 
   function pasangInteraksi(el) {
@@ -180,7 +195,30 @@ function jalankan() {
 
     const gerak = !kurangiGerak.matches;
     let masihBergerak = false;
+
+    if (halter && terlihat.has(elHalter)) {
+      const sek = elHalter.closest("section") || elHalter;
+      const rs = sek.getBoundingClientRect();
+      progres = gerak ? Math.max(0, Math.min(1, (h * 0.85 - rs.top) / (h * 0.95))) : 1;
+      if (rakitUlang > 0) {                       // ketuk: bongkar lalu rakit lagi
+        rakitUlang = Math.max(0, rakitUlang - dt * 0.45);
+        progres = Math.min(progres, 1 - Math.sin(rakitUlang * Math.PI) * 0.9);
+      }
+      progresTampil += (progres - progresTampil) * (gerak ? Math.min(1, dt * 6) : 1);
+      halter.atur(progresTampil, t / 1000, gerak);
+      const aktif = Math.min(langkah.length - 1, Math.floor(progresTampil * langkah.length * 0.999));
+      langkah.forEach((li, i) => li.classList.toggle("aktif", i === aktif));
+      const r = elHalter.getBoundingClientRect();
+      halter.cam.aspect = r.width / r.height;
+      halter.cam.updateProjectionMatrix();
+      const y = h - r.bottom;
+      renderer.setViewport(r.left, y, r.width, r.height);
+      renderer.setScissor(r.left, y, r.width, r.height);
+      renderer.render(halter.scene, halter.cam);
+      if (gerak || Math.abs(progres - progresTampil) > 1e-3 || rakitUlang > 0) masihBergerak = true;
+    }
     terlihat.forEach((el) => {
+      if (el === elHalter) return;
       const r = el.getBoundingClientRect();
       if (r.bottom < 0 || r.top > h || r.right < 0 || r.left > w || r.width < 2) return;
       const st = keadaan.get(el), md = model[el.dataset["3d"]];
@@ -193,6 +231,19 @@ function jalankan() {
         st.miring *= gerak ? 0.96 : 1;
       }
       md.pivot.rotation.set(st.miring, st.putar, 0);
+      // bongkar: bagian-bagian merenggang dari pusat saat disentuh/diseret
+      const targetB = (st.hover || st.seret) ? 1 : 0;
+      st.bongkar += (targetB - st.bongkar) * Math.min(1, dt * (gerak ? 5 : 60));
+      const pusat = md.grup.userData.pusat;
+      md.grup.children.forEach((c) => {
+        const a = c.userData.asal;
+        if (!a) return;
+        c.position.set(
+          a.x + (a.x - pusat.x) * 0.35 * st.bongkar,
+          a.y + (a.y - pusat.y) * 0.35 * st.bongkar,
+          a.z + (a.z - pusat.z) * 0.35 * st.bongkar + c.userData.urutan * 0.06 * st.bongkar);
+      });
+      if (Math.abs(targetB - st.bongkar) > 1e-3) masihBergerak = true;
       const s = st.hover ? 1.06 : 1;
       md.pivot.scale.setScalar(s);
       md.cam.aspect = r.width / r.height;
