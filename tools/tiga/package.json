@@ -1,0 +1,6 @@
+{
+  "name": "tumpu-benda-3d",
+  "private": true,
+  "description": "Model 3D three.js untuk benda di pita TUMPU, dirender ke SVG oleh tools/render_3d.py",
+  "dependencies": { "three": "0.172.0" }
+}

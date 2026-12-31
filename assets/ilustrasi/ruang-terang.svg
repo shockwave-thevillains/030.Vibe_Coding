@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" style="color:#121212;background:#f4f1ea;--latar-il:#f4f1ea;--aksen-il:#e0531f;--arsir:url(#arsir);--arsir-rapat:url(#arsir-rapat)"><defs><pattern id="arsir" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#121212" stroke-width="1.1"/></pattern><pattern id="arsir-rapat" width="3.5" height="3.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3.5" stroke="#121212" stroke-width=".9"/></pattern></defs><rect width="100%" height="100%" fill="#f4f1ea"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" style="color:#121212;background:#f4f1ea;--latar-il:#f4f1ea;--aksen-il:#b3223f;--arsir:url(#arsir);--arsir-rapat:url(#arsir-rapat)"><defs><pattern id="arsir" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#121212" stroke-width="1.1"/></pattern><pattern id="arsir-rapat" width="3.5" height="3.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3.5" stroke="#121212" stroke-width=".9"/></pattern></defs><rect width="100%" height="100%" fill="#f4f1ea"/>
       <g fill="none" stroke="#121212" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
         <rect x="170" y="140" width="260" height="220" style="fill:#f4f1ea"/>
         <path d="M0 0 L170 140"/>
@@ -30,16 +30,16 @@
         <path d="M119 42 L481 42" stroke-width=".8" opacity=".5"/>
         <path d="M235 140 L235 166"/>
         <path d="M220 182.5 L230.8 166 L239.2 166 L250 182.5z" style="fill:url(#arsir)"/>
-        <ellipse cx="235" cy="183.4" rx="4.8" ry="1.5" style="fill:#e0531f" stroke="none"/>
+        <ellipse cx="235" cy="183.4" rx="4.8" ry="1.5" style="fill:#b3223f" stroke="none"/>
         <path d="M365 140 L365 166"/>
         <path d="M350 182.5 L360.8 166 L369.2 166 L380 182.5z" style="fill:url(#arsir)"/>
-        <ellipse cx="365" cy="183.4" rx="4.8" ry="1.5" style="fill:#e0531f" stroke="none"/>
+        <ellipse cx="365" cy="183.4" rx="4.8" ry="1.5" style="fill:#b3223f" stroke="none"/>
         <path d="M120 48 L120 94"/>
         <path d="M94 122.6 L112.7 94 L127.3 94 L146 122.6z" style="fill:url(#arsir)"/>
-        <ellipse cx="120" cy="124.2" rx="8.3" ry="2.6" style="fill:#e0531f" stroke="none"/>
+        <ellipse cx="120" cy="124.2" rx="8.3" ry="2.6" style="fill:#b3223f" stroke="none"/>
         <path d="M480 48 L480 94"/>
         <path d="M454 122.6 L472.7 94 L487.3 94 L506 122.6z" style="fill:url(#arsir)"/>
-        <ellipse cx="480" cy="124.2" rx="8.3" ry="2.6" style="fill:#e0531f" stroke="none"/>
+        <ellipse cx="480" cy="124.2" rx="8.3" ry="2.6" style="fill:#b3223f" stroke="none"/>
         <rect x="186" y="158" width="34" height="120" style="fill:url(#arsir)" opacity=".75"/>
         <rect x="186" y="158" width="34" height="120"/>
         <path d="M203 158 L203 278" stroke-width=".8"/>
@@ -73,8 +73,8 @@
         <rect x="228.5" y="245" width="7" height="34" rx="2" style="fill:#f4f1ea"/>
         <rect x="364.5" y="245" width="7" height="34" rx="2" style="fill:#f4f1ea"/>
         <rect x="373.5" y="239" width="9" height="46" rx="2" style="fill:#f4f1ea"/>
-        <rect x="256" y="258" width="10" height="8" style="fill:#e0531f"/>
-        <rect x="334" y="258" width="10" height="8" style="fill:#e0531f"/>
+        <rect x="256" y="258" width="10" height="8" style="fill:#b3223f"/>
+        <rect x="334" y="258" width="10" height="8" style="fill:#b3223f"/>
         <path d="M51 450.2 L132.6 364.2" stroke-width="2"/>
         <g transform="translate(57.8 443.1) scale(0.8)"><rect x="-3" y="-15" width="6" height="12" rx="1.5" style="fill:#f4f1ea"/><rect x="9" y="-19" width="6" height="12" rx="1.5" style="fill:url(#arsir)"/><path d="M3 -9 L9 -13"/></g>
         <g transform="translate(70.6 429.6) scale(0.8)"><rect x="-3" y="-15" width="6" height="12" rx="1.5" style="fill:#f4f1ea"/><rect x="9" y="-19" width="6" height="12" rx="1.5" style="fill:url(#arsir)"/><path d="M3 -9 L9 -13"/></g>
@@ -101,7 +101,7 @@
         <path d="M264 414 v28 M336 414 v28 M256 442 h16 M328 442 h16"/>
         <ellipse cx="300" cy="572" rx="230" ry="10" style="fill:#121212" opacity=".08" stroke="none"/>
         <path d="M78 500 L522 500" stroke-width="3"/>
-        <rect x="196" y="495" width="208" height="10" rx="2" style="fill:#e0531f"/>
+        <rect x="196" y="495" width="208" height="10" rx="2" style="fill:#b3223f"/>
         <path d="M204 495 L204 505" stroke-width=".7" opacity=".6"/>
         <path d="M219.5 495 L219.5 505" stroke-width=".7" opacity=".6"/>
         <path d="M235 495 L235 505" stroke-width=".7" opacity=".6"/>

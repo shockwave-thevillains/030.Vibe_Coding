@@ -6,8 +6,8 @@
   --hitam: #121212;
   --kertas: #f4f1ea;
   --putih: #ffffff;
-  --aksen: #e0531f;
-  --aksen-tua: #b8410f;
+  --aksen: #b3223f;
+  --aksen-tua: #8c1a31;
   --abu: #6a6862;
   --garis: #d9d4c8;
   --huruf: "Archivo", "Helvetica Neue", Arial, sans-serif;
@@ -71,7 +71,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   margin: 0; padding: 7px 20px; text-align: center; font-size: .8rem; line-height: 1.4;
   background: var(--hitam); color: var(--kertas);
 }
-.label-latihan b { color: #f0a07e; font-weight: 700; }
+.label-latihan b { color: #f2a3b3; font-weight: 700; }
 .pratinjau-wa { border: 1.5px dashed var(--hitam); padding: 12px 14px; background: var(--kertas); }
 .pratinjau-wa pre { margin: 6px 0 0; white-space: pre-wrap; font-family: var(--huruf); font-size: .9rem; }
 
@@ -257,11 +257,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .jam-rel { position: relative; height: 10px; background: var(--kertas); }
 .jam-titik {
   position: absolute; top: 50%; left: 0; width: 24px; height: 24px; border-radius: 50%;
-  background: var(--aksen); transform: translate(-50%, -50%); box-shadow: 0 0 0 6px rgba(224,83,31,.25);
+  background: var(--aksen); transform: translate(-50%, -50%); box-shadow: 0 0 0 6px rgba(179,34,63,.25);
   animation: denyut 2.4s ease-in-out infinite;
 }
 .jam-titik[hidden] { display: none; }
-@keyframes denyut { 50% { box-shadow: 0 0 0 12px rgba(224,83,31,.08); } }
+@keyframes denyut { 50% { box-shadow: 0 0 0 12px rgba(179,34,63,.08); } }
 .jam-skala { display: flex; justify-content: space-between; margin-top: 12px; font-size: .8rem; font-weight: 700; }
 .jam-bawah { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; padding-bottom: 60px; position: relative; z-index: 1; }
 .jam-tabel { width: 100%; border-collapse: collapse; font-size: .92rem; }
@@ -369,3 +369,29 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .nav-daftar { padding: 9px 12px; }
   .hero-foto { min-height: 380px; }
 }
+
+/* ---------- Benda 3D (three.js, dirender ke SVG) ---------- */
+.benda-3d { width: 100%; height: 100%; object-fit: contain; transform-origin: 50% 60%; transition: transform .6s cubic-bezier(.2,.8,.2,1), filter .6s; animation: melayang 6s ease-in-out infinite; }
+.pita-ubin:nth-child(2n) .benda-3d { animation-delay: -2s; }
+.pita-ubin:nth-child(3n) .benda-3d { animation-delay: -4s; }
+@keyframes melayang { 50% { transform: translateY(-5px) rotate(-1.2deg); } }
+.pita-ubin, .paket-gambar { perspective: 700px; }
+.pita-ubin:hover .benda-3d, .paket-panel:hover .benda-3d {
+  animation-play-state: paused;
+  transform: rotateY(-16deg) rotateX(8deg) scale(1.07);
+  filter: drop-shadow(10px 14px 0 rgba(18,18,18,.08));
+}
+
+.paket-gelap .paket-gambar-terang { background-color: #1b1b1b; }
+
+/* ---------- Ikon kecil ---------- */
+.ikon { width: 1.05em; height: 1.05em; flex: none; display: inline-block; vertical-align: -0.15em; }
+.ikon-teks { display: inline-flex; align-items: center; gap: 8px; }
+.tab button { display: inline-flex; align-items: center; gap: 7px; }
+.kelas-jam { display: inline-flex; align-items: center; gap: 8px; }
+.kelas-jam .ikon { width: .7em; height: .7em; color: var(--aksen); }
+.kaki-kolom .ikon { color: #8c877b; }
+.jam-lokasi .ikon { color: var(--aksen); }
+.pita-ubin .benda-3d { position: absolute; left: 12px; right: 12px; top: 10px; bottom: 48px; width: calc(100% - 24px); height: calc(100% - 58px); }
+.paket-gambar { position: relative; }
+.paket-gambar .benda-3d { position: absolute; left: 12px; top: 12px; width: calc(100% - 24px); height: calc(100% - 24px); max-width: none; }

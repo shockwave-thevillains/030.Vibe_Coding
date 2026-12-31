@@ -228,7 +228,8 @@ Pemetaan teknik RANGKA → TUMPU:
 | Teknik di RANGKA | Di replika TUMPU |
 |---|---|
 | Satu file HTML dengan aset base64 | `tools/bundel.py` → `dist/tumpu.html` + `dist/tumpu-situs.zip` |
-| Foto hitam-putih di hero dan pita | Diganti ilustrasi vektor: interior gym perspektif satu titik (`il-ruang`) dan rak halter (`il-rakhalter`) |
+| Foto hitam-putih di hero | Ilustrasi vektor atlet mengangkat barbel (`il-atlet`), gaya foto studio: cahaya tepi, arsiran, butiran, vinyet |
+| Benda 3D bergaya sketsa di pita (kartu, kunci loker, piringan) | Dimodelkan dengan three.js, dirender ke SVG lewat `SVGRenderer` (`tools/render_3d.py`), jadi tanpa WebGL di halaman |
 | `ikon.py` (gambar ikon lewat skrip) | `tools/gambar_vektor.py` menggambar ilustrasi lewat skrip dan mengekspor semuanya ke `assets/ilustrasi/*.svg` |
 | `terang.py` / `foto2.py` (olah foto) | `tools/olah_foto.py`, opsional kalau ingin memakai foto |
 | Kartu harga + lingkaran putus-putus berputar | `.harga-kartu`, `.ikon-cincin` (animasi `rotate` saat hover) |

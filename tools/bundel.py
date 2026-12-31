@@ -38,6 +38,14 @@ def main() -> None:
 
     html = re.sub(r'data-foto="([^"]+)"', ganti_foto, html)
 
+    # gambar 3D dan favicon: tanam sebagai data URI
+    def ganti_src(m: re.Match) -> str:
+        p = AKAR / m.group(2)
+        return f'{m.group(1)}="{data_uri(p)}"' if p.exists() else m.group(0)
+
+    html = re.sub(r'(src|href)="((?:assets/(?:3d|ikon)/[^"]+)|favicon\.svg)"', ganti_src, html)
+    html = html.replace('<link rel="manifest" href="site.webmanifest">\n', "")
+
     DIST.mkdir(exist_ok=True)
     satu = DIST / "tumpu.html"
     satu.write_text(html, encoding="utf-8")
@@ -45,8 +53,10 @@ def main() -> None:
     zipf = DIST / "tumpu-situs.zip"
     with zipfile.ZipFile(zipf, "w", zipfile.ZIP_DEFLATED) as z:
         z.write(satu, "index.html")
+        for extra in ("favicon.svg", "site.webmanifest"):
+            z.write(AKAR / extra, extra)
         for f in sorted((AKAR / "assets").rglob("*")):
-            if f.is_file() and f.name != ".gitkeep":
+            if f.is_file() and f.name != ".gitkeep" and "node_modules" not in f.parts:
                 z.write(f, f.relative_to(AKAR).as_posix())
 
     print(f"{satu.relative_to(AKAR)}  {satu.stat().st_size / 1024:.0f} kB")

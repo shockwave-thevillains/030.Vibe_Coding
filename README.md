@@ -15,10 +15,13 @@ tapi merek, teks, dan ilustrasinya orisinal: **TUMPU**, gym fiktif di Yogyakarta
 | Path | Isi |
 |---|---|
 | `index.html` | Halaman + pustaka ilustrasi SVG (`<symbol>`, pola arsiran) |
-| `css/style.css` | Sistem desain (hitam, kertas, oranye), tata letak, responsif |
+| `css/style.css` | Sistem desain (hitam, kertas, merah tua), tata letak, responsif |
 | `js/main.js` | Barcode kartu, slot foto, pita berjalan, menu ponsel, scroll-spy, teks menebal saat digulir, jam buka WIB, formulir WhatsApp |
 | `tools/gambar_vektor.py` | Gambar ilustrasi interior gym dan rak halter, ekspor semua ilustrasi ke `assets/ilustrasi/*.svg` |
 | `assets/ilustrasi/` | Semua ilustrasi sebagai file SVG mandiri (terang dan gelap) |
+| `tools/tiga/`, `tools/render_3d.py` | Model 3D three.js dan perender ke SVG |
+| `assets/3d/` | Hasil render 3D (SVG) |
+| `favicon.svg`, `assets/ikon/`, `site.webmanifest` | Ikon tab browser, ikon layar utama ponsel |
 | `tools/olah_foto.py` | Opsional: olah foto jadi hitam-putih, kontras, digelapkan, dipotong |
 | `tools/bundel.py` | Gabungkan semuanya jadi satu file `dist/tumpu.html` + `dist/tumpu-situs.zip` |
 | `dist/` | Hasil bundel terakhir (satu file, siap dikirim atau di-hosting) |
@@ -37,14 +40,30 @@ Semua nama, harga, jadwal, alamat, dan kontak adalah **contoh**.
 2. Teks dan harga: ubah langsung di `index.html`.
 3. Warna: ubah variabel `--hitam`, `--kertas`, `--aksen` di awal `css/style.css`.
 
+## Benda 3D (three.js, dirender jadi SVG)
+
+Benda di pita atas dan di kartu paket (kartu anggota, gelang loker, kettlebell,
+foam roller, piringan, halter) dimodelkan dengan **three.js** di
+`tools/tiga/benda.js`, lalu dirender dengan `SVGRenderer` menjadi file vektor di
+`assets/3d/`. Garis yang tampak (siluet dan lipatan) dihitung sendiri, dan sisi
+gelap diberi arsiran supaya mirip gambar teknik. Halaman tidak memuat three.js
+sama sekali: yang tampil hanya SVG, jadi ringan di ponsel dan tetap jalan di file
+tunggal. Gerak melayang dan miring saat disentuh kursor memakai CSS, dan berhenti
+kalau pengguna memilih "kurangi gerakan".
+
+```bash
+cd tools/tiga && npm install && cd ../..
+xvfb-run -a python3 tools/render_3d.py      # butuh WebKitGTK (python3-gi, gir1.2-webkit2-4.1)
+```
+
 ## Ilustrasi vektor
 
-Semua gambar di halaman adalah **ilustrasi vektor (SVG)** bergaya gambar teknik,
-termasuk interior gym di hero dan rak halter di pita. Tidak ada foto.
+Semua gambar di halaman adalah **vektor (SVG)**. Tidak ada foto. Hero memakai
+ilustrasi atlet mengangkat barbel (cahaya tepi, arsiran, butiran, vinyet).
 
 - Ilustrasi dipakai di halaman sebagai `<symbol>` di awal `index.html`.
-- `tools/gambar_vektor.py` menggambar ulang ilustrasi interior gym (`il-ruang`) dan
-  rak halter (`il-rakhalter`), lalu mengekspor **semua** ilustrasi ke
+- `tools/gambar_vektor.py` menggambar ulang ilustrasi atlet (`il-atlet`), interior
+  gym (`il-ruang`), dan rak halter (`il-rakhalter`), lalu mengekspor **semua** ilustrasi ke
   `assets/ilustrasi/` sebagai file `.svg` mandiri, versi terang dan gelap, siap
   dibuka di Figma, Illustrator, Inkscape, atau Canva.
 
