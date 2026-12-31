@@ -1,0 +1,1123 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumpu: gym, kelas, dan pemulihan di Yogyakarta</title>
+<meta name="description" content="Tumpu adalah gym fiktif untuk latihan replika vibe coding. Gym bebas, kelas harian, dan ruang pemulihan di Yogyakarta. Daftar lewat WhatsApp.">
+<meta name="theme-color" content="#121212">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   TUMPU, replika teknik landing page "gambar teknik"
+   Sistem desain: 2 netral + 1 aksen, 1 keluarga huruf grotesk
+   ========================================================= */
+:root {
+  --hitam: #121212;
+  --kertas: #f4f1ea;
+  --putih: #ffffff;
+  --aksen: #e0531f;
+  --aksen-tua: #b8410f;
+  --abu: #6a6862;
+  --garis: #d9d4c8;
+  --huruf: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --wadah: 1180px;
+  --radius: 0px;
+  --nav-tinggi: 64px;
+
+  /* variabel yang diwarisi ilustrasi SVG lewat <use> */
+  --arsir: url(#arsir);
+  --arsir-rapat: url(#arsir-rapat);
+  --latar-il: var(--kertas);
+  --aksen-il: var(--aksen);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-tinggi) + 12px); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body {
+  margin: 0;
+  font-family: var(--huruf);
+  color: var(--hitam);
+  background: var(--kertas);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.02; letter-spacing: -0.035em; font-weight: 800; }
+p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.sr-only { position: absolute; width: 0; height: 0; overflow: hidden; }
+[hidden] { display: none !important; }
+.wadah { width: min(100% - 40px, var(--wadah)); margin-inline: auto; }
+.kecil { font-size: .8rem; color: var(--abu); }
+.lewati { position: absolute; left: -999px; top: 8px; background: var(--hitam); color: var(--putih); padding: 8px 12px; z-index: 100; }
+.lewati:focus { left: 8px; }
+:focus-visible { outline: 2px solid var(--aksen); outline-offset: 3px; }
+
+/* ---------- Tombol ---------- */
+.tombol {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 11px 16px; border: 1.5px solid var(--hitam); background: none;
+  font-weight: 700; font-size: .92rem; text-decoration: none; cursor: pointer;
+  transition: background .2s, color .2s, transform .2s;
+}
+.tombol svg { width: 16px; height: 16px; flex: none; transition: transform .2s; }
+.tombol:hover svg { transform: translateX(3px); }
+.tombol-aksen { background: var(--aksen); border-color: var(--aksen); color: var(--putih); }
+.tombol-aksen:hover { background: var(--aksen-tua); border-color: var(--aksen-tua); }
+.tombol-hitam { background: var(--hitam); color: var(--putih); }
+.tombol-hitam:hover { background: #2a2a2a; }
+.tombol-garis:hover { background: var(--hitam); color: var(--putih); }
+.tombol-garis-terang { border-color: var(--kertas); color: var(--kertas); }
+.tombol-garis-terang:hover { background: var(--kertas); color: var(--hitam); }
+.blok { display: flex; width: 100%; }
+.tautan { font-weight: 700; font-size: .92rem; text-underline-offset: 4px; }
+
+/* ---------- Navigasi ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 50; height: var(--nav-tinggi);
+  background: var(--kertas); border-bottom: 1px solid var(--garis); overflow: hidden;
+}
+.nav-dekor { position: absolute; inset: 0 40% 0 8%; opacity: .16; pointer-events: none; }
+.nav-dekor svg { width: 100%; height: 100%; }
+.nav-isi { position: relative; height: 100%; display: flex; align-items: center; gap: 28px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 900; letter-spacing: .04em; font-size: 1.1rem; margin-right: auto; }
+.logo svg { width: 28px; height: 21px; fill: var(--hitam); }
+.menu { display: flex; gap: 22px; }
+.menu a { text-decoration: none; font-weight: 600; font-size: .95rem; padding: 6px 0; border-bottom: 2px solid transparent; }
+.menu a:hover, .menu a.aktif { border-color: var(--hitam); }
+.nav-menu { display: none; }
+
+/* ---------- Pita ilustrasi ---------- */
+.pita { overflow: hidden; border-bottom: 1px solid var(--garis); background: #ece8de; }
+.pita-jalur { display: flex; width: max-content; animation: pita 48s linear infinite; }
+.pita:hover .pita-jalur { animation-play-state: paused; }
+@keyframes pita { to { transform: translateX(-50%); } }
+.pita-ubin {
+  position: relative; margin: 0; width: 230px; height: 200px; flex: none;
+  border-right: 1px solid var(--garis); display: grid; place-items: center; padding: 18px 18px 46px;
+  background: var(--kertas);
+}
+.pita-ubin.pita-lebar { width: 380px; }
+.pita-ubin > svg { width: 100%; height: 100%; }
+.pita-ubin figcaption {
+  position: absolute; left: 12px; bottom: 10px; font-size: .78rem; background: var(--kertas);
+  padding: 4px 8px; border: 1px solid var(--garis);
+}
+.pita-ubin figcaption b { margin-right: 6px; }
+.pita-foto { padding: 0; }
+.pita-foto .foto { position: absolute; inset: 0; }
+
+/* ---------- Slot foto (diisi js kalau file ada) ---------- */
+.foto {
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 30% 20%, #3a3a3a 0%, #191919 55%, #0c0c0c 100%);
+}
+.foto::before { /* butiran film tipis */
+  content: ""; position: absolute; inset: 0; opacity: .18; pointer-events: none;
+  background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.08) 0 1px, transparent 1px 5px);
+}
+.foto.ada { background-size: cover; background-position: center; }
+.foto.ada::before { display: none; }
+.foto.ada .foto-cadangan { display: none; }
+.foto-cadangan {
+  position: absolute; right: -8%; top: 6%; width: 74%; opacity: .28;
+  color: #d8d4ca; --arsir: url(#arsir-terang); --arsir-rapat: url(#arsir-terang); --latar-il: #1b1b1b; --aksen-il: var(--aksen);
+}
+
+/* ---------- Hero ---------- */
+.hero { display: grid; grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); min-height: 560px; border-bottom: 1px solid var(--garis); }
+.hero-foto { display: flex; align-items: flex-end; color: var(--putih); }
+.hero-foto.ada { box-shadow: inset 0 -260px 160px -60px rgba(0,0,0,.72); }
+.hero-teks { position: relative; padding: 48px clamp(20px, 5vw, 64px); }
+.hero h1 { font-size: clamp(2.2rem, 3.6vw, 3.2rem); }
+.hero-teks p { margin-top: 16px; font-size: 1rem; max-width: 34em; color: #e6e2d8; }
+.hero-harga { padding: 56px clamp(20px, 4vw, 56px); align-self: center; }
+.harga-kepala { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 16px; }
+.harga-kepala h2 { font-size: 1.05rem; letter-spacing: -0.01em; font-weight: 700; }
+.harga-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+
+.harga-kartu {
+  --ikon-latar: var(--putih); --ikon-aksen: var(--aksen);
+  position: relative; display: flex; flex-direction: column; border: 1.5px solid var(--hitam);
+  background: var(--putih); padding: 16px 16px 0; min-height: 228px; overflow: hidden;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.harga-kartu::after { /* arsiran sudut */
+  content: ""; position: absolute; top: 0; right: 0; width: 34px; height: 34px;
+  background: repeating-linear-gradient(45deg, currentColor 0 1px, transparent 1px 5px);
+  clip-path: polygon(0 0, 100% 0, 100% 100%); opacity: .8;
+}
+.harga-kartu:hover { transform: translateY(-4px); box-shadow: 6px 6px 0 var(--hitam); }
+.harga-kartu h3 { font-size: 1.15rem; letter-spacing: -0.02em; max-width: calc(100% - 64px); position: relative; z-index: 1; }
+.ikon-cincin {
+  position: absolute; top: 8px; right: 10px; width: 70px; height: 70px; border-radius: 50%;
+  display: grid; place-items: center;
+}
+.ikon-cincin::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  border: 1.5px dashed currentColor; transition: transform .8s cubic-bezier(.2,.8,.2,1);
+}
+.harga-kartu:hover .ikon-cincin::before { transform: rotate(90deg); }
+.ikon-cincin svg { width: 44px; height: 44px; }
+.harga { margin-top: auto; padding-top: 26px; font-size: clamp(1.9rem, 2.9vw, 2.45rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1; white-space: nowrap; }
+.harga span { font-size: .42em; vertical-align: .95em; margin-right: 3px; letter-spacing: 0; }
+.harga-ket { margin: 8px 0 14px; font-size: .8rem; line-height: 1.35; text-wrap: pretty; }
+.harga-ket b { display: block; font-size: .88rem; }
+.harga-tombol {
+  display: flex; justify-content: space-between; align-items: center; margin: 0 -16px;
+  padding: 11px 16px; font-weight: 700; font-size: .88rem; text-decoration: none;
+  background: var(--hitam); color: var(--putih);
+}
+.harga-tombol svg { width: 16px; height: 16px; transition: transform .2s; }
+.harga-tombol:hover svg { transform: translateX(4px); }
+.kartu-aksen { background: var(--aksen); border-color: var(--aksen); color: var(--putih); --ikon-latar: var(--putih); --ikon-aksen: var(--hitam); }
+.kartu-aksen .harga-tombol { background: var(--putih); color: var(--hitam); border: 1.5px solid var(--aksen); border-top: 0; }
+.kartu-hitam { background: var(--hitam); color: var(--putih); --ikon-latar: var(--hitam); --ikon-aksen: var(--aksen); }
+.kartu-hitam .harga-tombol { background: var(--aksen); }
+
+/* ---------- Teks gulir ---------- */
+.gulir { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; padding-block: 120px; }
+.gulir-teks { font-size: clamp(1.6rem, 3vw, 2.5rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
+.gulir-teks .kata { opacity: .14; transition: opacity .3s; }
+.gulir-teks .kata.nyala { opacity: 1; }
+.gulir-gambar { position: relative; margin: 0; }
+.label-garis { position: absolute; top: 4%; left: 46%; background: var(--kertas); font-weight: 700; font-size: .9rem; padding: 2px 8px; border: 1px solid var(--hitam); }
+.label-garis span { position: absolute; left: 50%; top: 100%; width: 1px; height: 30px; background: var(--hitam); }
+
+/* ---------- Judul seksi ---------- */
+.judul-seksi { display: grid; grid-template-columns: 1.2fr .8fr; gap: 32px; align-items: end; margin-bottom: 40px; }
+.judul-seksi h2 { font-size: clamp(2rem, 4vw, 3.1rem); }
+.judul-seksi p { color: var(--abu); max-width: 30em; }
+.judul-terang p { color: #b9b4a8; }
+
+/* ---------- Detail paket ---------- */
+.paket { padding-bottom: 120px; }
+.paket-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.paket-panel { position: relative; display: flex; flex-direction: column; border: 1.5px solid var(--hitam); background: var(--putih); padding: 0 22px 22px; }
+.paket-label { align-self: flex-start; margin: 0 -22px; background: var(--hitam); color: var(--putih); font-size: .78rem; font-weight: 700; padding: 6px 10px; }
+.paket-gambar { height: 170px; display: grid; place-items: center; padding: 16px 0; border-bottom: 1px solid var(--garis); margin: 0 -22px 18px; background-image: linear-gradient(var(--garis) 1px, transparent 1px), linear-gradient(90deg, var(--garis) 1px, transparent 1px); background-size: 28px 28px; background-color: var(--putih); }
+.paket-gambar svg { height: 100%; width: auto; }
+.paket-panel h3 { font-size: 1.5rem; }
+.paket-panel > p { margin-top: 6px; color: var(--abu); font-size: .93rem; }
+.paket-isi { display: grid; grid-template-columns: 1fr 1fr; margin: 18px -22px; border-top: 1px solid var(--garis); }
+.paket-isi > div { padding: 12px 22px; border-bottom: 1px solid var(--garis); }
+.paket-isi > div:nth-child(odd) { border-right: 1px solid var(--garis); }
+.paket-isi dt { font-size: .78rem; color: var(--abu); }
+.paket-isi dd { margin: 2px 0 0; font-weight: 700; }
+.paket-isi .arsir { background: repeating-linear-gradient(45deg, rgba(0,0,0,.09) 0 1px, transparent 1px 6px); }
+.paket-isi .arsir dd { color: var(--abu); font-weight: 600; }
+.paket-panel > .paket-harga { color: inherit; }
+.paket-harga { margin-top: auto; font-size: 1.6rem; font-weight: 900; letter-spacing: -0.03em; padding-bottom: 14px; }
+.paket-harga small { font-size: .85rem; font-weight: 500; color: var(--abu); letter-spacing: 0; margin-left: 4px; }
+.paket-gelap { background: var(--hitam); color: var(--putih); --latar-il: var(--hitam); --arsir: url(#arsir-terang); }
+.paket-gelap .paket-label { background: var(--aksen); }
+.paket-gelap .paket-gambar { background-color: #171717; background-image: linear-gradient(#2a2a2a 1px, transparent 1px), linear-gradient(90deg, #2a2a2a 1px, transparent 1px); border-color: #2a2a2a; color: var(--kertas); }
+.paket-gelap > p, .paket-gelap dt, .paket-gelap .paket-harga small { color: #b9b4a8; }
+.paket-gelap .paket-isi, .paket-gelap .paket-isi > div { border-color: #2f2f2f; }
+
+/* ---------- Kelas ---------- */
+.kelas { background: var(--putih); border-block: 1px solid var(--garis); padding-block: 110px; }
+.kelas-daftar { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--hitam); }
+.kelas-daftar li { display: grid; grid-template-columns: 110px 1fr auto; gap: 24px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--garis); transition: padding .25s, background .25s; }
+.kelas-daftar li:hover { background: var(--kertas); padding-inline: 14px; }
+.kelas-jam { font-size: 1.6rem; font-weight: 900; letter-spacing: -0.03em; }
+.kelas-daftar h3 { font-size: 1.25rem; letter-spacing: -0.02em; }
+.kelas-daftar p { color: var(--abu); font-size: .9rem; }
+.kelas-hari { font-weight: 700; font-size: .85rem; border: 1px solid var(--hitam); padding: 4px 10px; white-space: nowrap; }
+
+/* ---------- Langkah ---------- */
+.langkah { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--garis); }
+.langkah-gambar { margin: 0; background: #ebe7dc; display: grid; place-items: center; padding: 40px; border-right: 1px solid var(--garis); }
+.langkah-gambar svg { width: 100%; max-width: 560px; }
+.langkah-teks { padding: 100px clamp(20px, 5vw, 72px); align-self: center; }
+.langkah-teks h2 { font-size: clamp(2rem, 3.6vw, 2.8rem); max-width: 12em; padding-bottom: 26px; border-bottom: 1.5px solid var(--hitam); }
+.langkah-daftar { list-style: none; counter-reset: l; margin: 0; padding: 0; }
+.langkah-daftar li { counter-increment: l; position: relative; padding: 20px 0 20px 56px; border-bottom: 1px solid var(--garis); }
+.langkah-daftar li::before {
+  content: counter(l); position: absolute; left: 0; top: 20px; width: 34px; height: 34px;
+  display: grid; place-items: center; font-weight: 800; border: 1.5px solid var(--hitam);
+}
+.langkah-daftar li:first-child::before { background: var(--hitam); color: var(--putih); }
+.langkah-daftar h3 { font-size: 1.2rem; letter-spacing: -0.02em; }
+.langkah-daftar p { color: var(--abu); font-size: .92rem; margin-top: 4px; max-width: 32em; }
+
+/* ---------- Jam buka ---------- */
+.jam { position: relative; background: var(--hitam); color: var(--kertas); padding: 110px 0 0; overflow: hidden; }
+.jam-garis { margin-bottom: 40px; }
+.jam-rel { position: relative; height: 10px; background: var(--kertas); }
+.jam-titik {
+  position: absolute; top: 50%; left: 0; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--aksen); transform: translate(-50%, -50%); box-shadow: 0 0 0 6px rgba(224,83,31,.25);
+  animation: denyut 2.4s ease-in-out infinite;
+}
+.jam-titik[hidden] { display: none; }
+@keyframes denyut { 50% { box-shadow: 0 0 0 12px rgba(224,83,31,.08); } }
+.jam-skala { display: flex; justify-content: space-between; margin-top: 12px; font-size: .8rem; font-weight: 700; }
+.jam-bawah { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; padding-bottom: 60px; position: relative; z-index: 1; }
+.jam-tabel { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.jam-tabel th, .jam-tabel td { padding: 12px 0; border-top: 1px solid #333; text-align: left; font-weight: 500; }
+.jam-tabel td { text-align: right; }
+.jam-tabel tr.hari-ini th, .jam-tabel tr.hari-ini td { font-weight: 800; color: var(--putih); }
+.jam-tabel tr.hari-ini th::after { content: ", hari ini"; }
+.jam-lokasi .kecil { color: #b9b4a8; }
+.alamat { font-size: clamp(1.3rem, 2.2vw, 1.75rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin: 6px 0 18px; }
+.baris-tombol { display: flex; gap: 10px; flex-wrap: wrap; }
+.jam-dekor { width: min(900px, 100%); height: auto; color: #8c877b; --arsir: url(#arsir-terang); --arsir-rapat: url(#arsir-terang); --latar-il: var(--hitam); opacity: .7; }
+
+/* ---------- FAQ + formulir ---------- */
+.tanya { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; padding-block: 120px; }
+.tanya-kiri h2 { font-size: clamp(2.2rem, 4.4vw, 3.4rem); margin-bottom: 28px; }
+.faq details { border-top: 1px solid var(--hitam); }
+.faq details:last-child { border-bottom: 1px solid var(--hitam); }
+.faq summary { list-style: none; cursor: pointer; padding: 16px 36px 16px 0; font-weight: 700; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 4px; top: 12px; font-size: 1.4rem; font-weight: 400; transition: transform .25s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding: 0 36px 18px 0; color: var(--abu); font-size: .93rem; }
+.tanya-dekor { width: 260px; margin: 28px 0 0 auto; opacity: .6; }
+.tanya-pengantar { color: var(--abu); max-width: 26em; margin: 22px 0 28px; min-height: 3em; }
+.form-wa { border: 1.5px solid var(--hitam); background: var(--putih); }
+.form-kepala { position: relative; background: var(--hitam); color: var(--putih); padding: 22px 22px 18px; overflow: hidden; }
+.form-kepala > span { font-weight: 800; }
+.form-dekor { position: absolute; right: 10px; top: 6px; width: 92px; color: #d8d4ca; --arsir: url(#arsir-terang); --latar-il: var(--hitam); }
+.tab { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; position: relative; z-index: 1; }
+.tab button { background: none; border: 1px solid #555; color: var(--putih); padding: 7px 12px; font-weight: 700; font-size: .86rem; cursor: pointer; }
+.tab button[aria-selected="true"] { background: var(--putih); color: var(--hitam); border-color: var(--putih); }
+.form-isi { padding: 22px; display: grid; gap: 14px; }
+.form-isi label { display: grid; gap: 6px; font-weight: 700; font-size: .88rem; }
+.form-isi input, .form-isi select, .form-isi textarea {
+  width: 100%; border: 1.5px solid #bdb8ac; background: var(--putih); padding: 11px 12px; font-weight: 500; font-size: .95rem; border-radius: 0;
+}
+.form-isi input:focus, .form-isi select:focus, .form-isi textarea:focus { outline: none; border-color: var(--hitam); box-shadow: 3px 3px 0 var(--hitam); }
+.form-isi [aria-invalid="true"] { border-color: var(--aksen); }
+.form-galat { color: var(--aksen-tua); font-weight: 700; font-size: .88rem; }
+
+/* ---------- Footer ---------- */
+.kaki { background: var(--hitam); color: var(--kertas); padding-top: 90px; overflow: hidden; }
+.kaki-atas { display: grid; grid-template-columns: 1.9fr 1fr 1fr 1.4fr; gap: 32px; }
+.kaki-judul { font-size: clamp(1.6rem, 2.4vw, 2rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.kaki-kolom { display: flex; flex-direction: column; gap: 8px; font-size: .92rem; }
+.kaki-kolom h4 { font-size: .82rem; font-weight: 600; color: #8c877b; letter-spacing: 0; margin-bottom: 4px; }
+.kaki-kolom a { text-decoration: none; font-weight: 600; }
+.kaki-kolom a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.kaki-kolom span { color: #cfcabe; }
+.kaki-panggung { position: relative; margin-top: 50px; height: clamp(200px, 30vw, 380px); }
+.kaki-panggung svg { position: absolute; inset: 0; width: 100%; height: 100%; color: #6f6a60; --arsir: url(#arsir-terang); --arsir-rapat: url(#arsir-terang); --latar-il: var(--hitam); --aksen-il: var(--aksen); opacity: .85; }
+.wordmark {
+  position: absolute; left: 0; right: 0; bottom: -0.03em; text-align: center; font-weight: 900;
+  font-size: clamp(5rem, 24vw, 21rem); letter-spacing: -0.04em; line-height: .8; color: var(--kertas);
+  mix-blend-mode: normal; pointer-events: none;
+}
+.kaki-bawah { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 20px 0 26px; border-top: 1px solid #2e2e2e; font-size: .82rem; color: #a7a295; position: relative; z-index: 1; background: var(--hitam); }
+
+/* ---------- Muncul saat digulir ---------- */
+.muncul { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.muncul.terlihat { opacity: 1; transform: none; }
+
+/* =========================================================
+   Responsif
+   ========================================================= */
+@media (max-width: 1080px) {
+  .harga-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .harga { font-size: 1.85rem; }
+  .ikon-cincin { width: 58px; height: 58px; }
+  .ikon-cincin svg { width: 36px; height: 36px; }
+}
+@media (max-width: 900px) {
+  .menu {
+    position: fixed; top: var(--nav-tinggi); left: 0; right: 0; flex-direction: column; gap: 0;
+    background: var(--kertas); border-bottom: 1.5px solid var(--hitam); padding: 8px 20px 16px;
+    transform: translateY(-120%); transition: transform .3s; z-index: -1;
+  }
+  .menu.buka { transform: none; }
+  .menu a { padding: 14px 0; border-bottom: 1px solid var(--garis); font-size: 1.05rem; }
+  .nav { overflow: visible; }
+  .nav-isi { gap: 10px; }
+  .nav-menu { display: inline-flex; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-foto { min-height: 420px; }
+  .hero-harga { padding-top: 36px; }
+  .gulir, .judul-seksi, .langkah, .jam-bawah, .tanya { grid-template-columns: 1fr; }
+  .gulir { gap: 36px; padding-block: 80px; }
+  .paket-grid { grid-template-columns: 1fr; max-width: 560px; }
+  .langkah-gambar { border-right: 0; border-bottom: 1px solid var(--garis); }
+  .langkah-teks { padding-block: 64px; }
+  .kaki-atas { grid-template-columns: 1fr 1fr; }
+  .kaki-judul { grid-column: 1 / -1; }
+}
+@media (max-width: 620px) {
+  .harga-grid { grid-template-columns: 1fr; }
+  .harga-kartu { min-height: 0; }
+  .harga { padding-top: 14px; }
+  .kelas-daftar li { grid-template-columns: 76px 1fr; }
+  .kelas-hari { grid-column: 2; justify-self: start; }
+  .kelas-jam { font-size: 1.25rem; }
+  .pita-ubin { width: 190px; height: 170px; }
+  .pita-ubin.pita-lebar { width: 300px; }
+  .jam-skala span:nth-child(even) { visibility: hidden; }
+  .tanya-dekor { display: none; }
+  .nav-daftar { padding: 9px 12px; }
+  .hero-foto { min-height: 380px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     Pustaka SVG: pola arsiran + ilustrasi garis (dipakai ulang lewat <use>)
+     Semua digambar khusus untuk halaman ini.
+     ========================================================= -->
+<svg class="sr-only" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <pattern id="arsir" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#121212" stroke-width="1.1"/>
+    </pattern>
+    <pattern id="arsir-rapat" width="3.5" height="3.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="3.5" stroke="#121212" stroke-width="0.9"/>
+    </pattern>
+    <pattern id="arsir-terang" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#f4f1ea" stroke-width="1"/>
+    </pattern>
+    <pattern id="arsir-aksen" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#e0531f" stroke-width="1.4"/>
+    </pattern>
+    <pattern id="kisi" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#8a8a8a" stroke-width=".5" opacity=".35"/>
+    </pattern>
+
+    <!-- Gelang loker bernomor -->
+    <symbol id="il-gelang" viewBox="0 0 220 180">
+      <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="95" cy="70" rx="70" ry="30"/>
+        <ellipse cx="95" cy="70" rx="58" ry="22"/>
+        <path d="M37 78 C40 92 150 95 160 78" style="fill:var(--arsir,url(#arsir))" opacity=".55"/>
+        <path d="M150 88 l10 16"/>
+        <rect x="128" y="100" width="56" height="64" rx="6" transform="rotate(-14 156 132)" style="fill:var(--aksen-il,#e0531f)" stroke="currentColor"/>
+        <circle cx="152" cy="108" r="5" transform="rotate(-14 156 132)" style="fill:var(--latar-il,#f4f1ea)"/>
+        <text x="146" y="150" transform="rotate(-14 156 132)" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="22" style="fill:var(--latar-il,#f4f1ea)" stroke="none">12</text>
+      </g>
+    </symbol>
+
+    <!-- Kartu anggota ber-barcode (barcode diisi js/main.js) -->
+    <symbol id="il-kartu" viewBox="0 0 260 170">
+      <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+        <rect x="18" y="22" width="224" height="128" rx="7" style="fill:var(--latar-il,#f4f1ea)"/>
+        <path d="M18 29 v114 a7 7 0 0 0 7 7 h4 v-128 h-4 a7 7 0 0 0 -7 7z" style="fill:var(--aksen-il,#e0531f)"/>
+        <text x="42" y="48" font-family="Archivo, Arial, sans-serif" font-size="9" style="fill:currentColor" stroke="none" letter-spacing="2">TUMPU · ANGGOTA</text>
+        <text x="42" y="78" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="22" style="fill:currentColor" stroke="none">Sebulan Penuh</text>
+        <text x="42" y="96" font-family="Archivo, Arial, sans-serif" font-size="9" style="fill:currentColor" stroke="none" opacity=".7">berlaku 30 hari sejak aktif</text>
+        <rect x="42" y="108" width="190" height="30" style="fill:var(--latar-il,#f4f1ea)" stroke="none"/>
+        <g class="barcode" style="fill:currentColor" stroke="none" data-x="42" data-y="108" data-w="190" data-h="30"></g>
+      </g>
+    </symbol>
+
+    <!-- Kettlebell -->
+    <symbol id="il-kettlebell" viewBox="0 0 200 200">
+      <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+        <ellipse cx="100" cy="186" rx="62" ry="7" style="fill:currentColor" opacity=".08" stroke="none"/>
+        <path d="M54 100 C36 22 164 22 146 100"/>
+        <path d="M72 94 C62 48 138 48 128 94"/>
+        <circle cx="100" cy="125" r="56" style="fill:var(--latar-il,#f4f1ea)"/>
+        <path d="M100 69 a56 56 0 0 1 0 112 a40 56 0 0 0 0 -112z" style="fill:var(--arsir,url(#arsir))"/>
+        <path d="M66 104 a42 42 0 0 0 -4 34" stroke-width="3" stroke-linecap="round"/>
+        <path d="M66 172 h68 l8 10 h-84z" style="fill:var(--latar-il,#f4f1ea)"/>
+        <text x="86" y="132" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="16" style="fill:var(--aksen-il,#e0531f)" stroke="none">16</text>
+      </g>
+    </symbol>
+
+    <!-- Foam roller -->
+    <symbol id="il-roller" viewBox="0 0 240 140">
+      <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+        <ellipse cx="120" cy="128" rx="96" ry="6" style="fill:currentColor" opacity=".08" stroke="none"/>
+        <path d="M44 34 h150 a24 46 0 0 1 0 92 h-150z" style="fill:var(--latar-il,#f4f1ea)"/>
+        <ellipse cx="44" cy="80" rx="24" ry="46" style="fill:var(--latar-il,#f4f1ea)"/>
+        <ellipse cx="44" cy="80" rx="10" ry="19" style="fill:var(--arsir,url(#arsir))"/>
+        <path d="M74 36 c10 14 10 74 0 88 M104 34 c10 14 10 78 0 92 M134 34 c10 14 10 78 0 92 M164 34 c10 14 10 78 0 92"/>
+        <path d="M150 34 h44 a24 46 0 0 1 0 92 h-44 c10 -14 12 -78 0 -92z" style="fill:var(--arsir,url(#arsir))" opacity=".7"/>
+      </g>
+    </symbol>
+
+    <!-- Piringan beban -->
+    <symbol id="il-piring" viewBox="0 0 200 200">
+      <g fill="none" stroke="currentColor" stroke-width="1.6">
+        <circle cx="100" cy="100" r="80" style="fill:var(--latar-il,#f4f1ea)"/>
+        <circle cx="100" cy="100" r="80" style="fill:var(--arsir,url(#arsir))" opacity=".5"/>
+        <circle cx="100" cy="100" r="62" style="fill:var(--latar-il,#f4f1ea)"/>
+        <circle cx="100" cy="100" r="22"/>
+        <circle cx="100" cy="100" r="10" style="fill:var(--aksen-il,#e0531f)"/>
+        <path d="M58 70 a52 52 0 0 1 30 -28" stroke-width="3" stroke-linecap="round"/>
+        <text x="100" y="152" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="15" style="fill:currentColor" stroke="none">20 KG</text>
+      </g>
+    </symbol>
+
+    <!-- Halter besar miring (seksi langkah) -->
+    <symbol id="il-halter" viewBox="0 0 420 300">
+      <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+        <ellipse cx="210" cy="262" rx="170" ry="16" style="fill:currentColor" opacity=".07" stroke="none"/>
+        <g transform="rotate(-20 210 150)">
+          <rect x="150" y="140" width="120" height="20" rx="4" style="fill:var(--aksen-il,#e0531f)"/>
+          <path d="M158 140 v20 M170 140 v20 M182 140 v20 M194 140 v20 M226 140 v20 M238 140 v20 M250 140 v20 M262 140 v20" stroke-width=".8" opacity=".6"/>
+          <!-- kiri -->
+          <rect x="128" y="126" width="22" height="48" rx="3" style="fill:var(--latar-il,#f4f1ea)"/>
+          <rect x="104" y="72" width="24" height="156" rx="6" style="fill:var(--latar-il,#f4f1ea)"/>
+          <rect x="104" y="72" width="24" height="156" rx="6" style="fill:var(--arsir,url(#arsir))"/>
+          <rect x="80" y="62" width="24" height="176" rx="7" style="fill:var(--latar-il,#f4f1ea)"/>
+          <rect x="58" y="82" width="22" height="136" rx="6" style="fill:var(--latar-il,#f4f1ea)"/>
+          <rect x="58" y="82" width="22" height="136" rx="6" style="fill:var(--arsir-rapat,url(#arsir-rapat))"/>
+          <rect x="40" y="136" width="18" height="28" rx="3" style="fill:var(--latar-il,#f4f1ea)"/>
+          <!-- kanan -->
+          <rect x="270" y="126" width="22" height="48" rx="3" style="fill:var(--latar-il,#f4f1ea)"/>
+          <rect x="292" y="72" width="24" height="156" rx="6" style="fill:var(--latar-il,#f4f1ea)"/>
+          <rect x="292" y="72" width="24" height="156" rx="6" style="fill:var(--arsir,url(#arsir))"/>
+          <rect x="316" y="62" width="24" height="176" rx="7" style="fill:var(--latar-il,#f4f1ea)"/>
+          <rect x="340" y="82" width="22" height="136" rx="6" style="fill:var(--latar-il,#f4f1ea)"/>
+          <rect x="340" y="82" width="22" height="136" rx="6" style="fill:var(--arsir-rapat,url(#arsir-rapat))"/>
+          <rect x="362" y="136" width="18" height="28" rx="3" style="fill:var(--latar-il,#f4f1ea)"/>
+          <path d="M86 70 v160 M322 70 v160" stroke-width="3" stroke-linecap="round" opacity=".9" style="stroke:var(--latar-il,#f4f1ea)"/>
+        </g>
+      </g>
+    </symbol>
+
+    <!-- Rak jongkok + barbel (seksi teks gulir & footer) -->
+    <symbol id="il-rak" viewBox="0 0 340 260">
+      <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+        <rect x="72" y="22" width="14" height="210" style="fill:var(--latar-il,#f4f1ea)"/>
+        <rect x="254" y="22" width="14" height="210" style="fill:var(--latar-il,#f4f1ea)"/>
+        <path d="M72 22 h196 v12 h-196z" style="fill:var(--arsir,url(#arsir))"/>
+        <path d="M50 232 h80 M232 232 h80"/>
+        <path d="M58 232 v-8 h64 v8 M240 232 v-8 h64 v8"/>
+        <g style="fill:currentColor" stroke="none">
+          <circle cx="79" cy="60" r="1.8"/><circle cx="79" cy="80" r="1.8"/><circle cx="79" cy="100" r="1.8"/><circle cx="79" cy="120" r="1.8"/><circle cx="79" cy="140" r="1.8"/><circle cx="79" cy="160" r="1.8"/><circle cx="79" cy="180" r="1.8"/><circle cx="79" cy="200" r="1.8"/>
+          <circle cx="261" cy="60" r="1.8"/><circle cx="261" cy="80" r="1.8"/><circle cx="261" cy="100" r="1.8"/><circle cx="261" cy="120" r="1.8"/><circle cx="261" cy="140" r="1.8"/><circle cx="261" cy="160" r="1.8"/><circle cx="261" cy="180" r="1.8"/><circle cx="261" cy="200" r="1.8"/>
+        </g>
+        <path d="M86 106 h10 v8 h-10 M254 106 h-10 v8 h10"/>
+        <path d="M6 104 H334" stroke-width="3"/>
+        <rect x="22" y="56" width="16" height="100" rx="4" style="fill:var(--latar-il,#f4f1ea)"/>
+        <rect x="38" y="66" width="12" height="80" rx="3" style="fill:var(--arsir,url(#arsir))"/>
+        <rect x="302" y="56" width="16" height="100" rx="4" style="fill:var(--latar-il,#f4f1ea)"/>
+        <rect x="290" y="66" width="12" height="80" rx="3" style="fill:var(--arsir,url(#arsir))"/>
+        <rect x="140" y="150" width="60" height="16" rx="3" style="fill:var(--aksen-il,#e0531f)"/>
+        <path d="M150 166 v40 M190 166 v40 M136 206 h68"/>
+      </g>
+    </symbol>
+
+    <!-- Bangku -->
+    <symbol id="il-bangku" viewBox="0 0 240 140">
+      <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M20 54 h190 l8 14 h-206z" style="fill:var(--arsir,url(#arsir))"/>
+        <path d="M40 68 v56 M200 68 v56 M28 124 h28 M188 124 h28 M60 68 l60 40 l60 -40"/>
+        <path d="M150 54 l40 -38 h24 l-34 38" style="fill:var(--latar-il,#f4f1ea)"/>
+      </g>
+    </symbol>
+
+    <!-- Ikon kartu harga -->
+    <symbol id="i-tiket" viewBox="0 0 64 64">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+        <path d="M10 20 h44 v8 a4 4 0 0 0 0 8 v8 h-44 v-8 a4 4 0 0 0 0 -8z" transform="rotate(-12 32 32)" style="fill:var(--ikon-latar,#fff)"/>
+        <path d="M40 22 v20" transform="rotate(-12 32 32)" stroke-dasharray="2.5 2.5"/>
+        <text x="16" y="38" transform="rotate(-12 32 32)" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="12" style="fill:var(--ikon-aksen,#e0531f)" stroke="none">1×</text>
+      </g>
+    </symbol>
+    <symbol id="i-kartucap" viewBox="0 0 64 64">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+        <rect x="8" y="14" width="48" height="36" rx="3" style="fill:var(--ikon-latar,#fff)"/>
+        <path d="M8 22 h48"/>
+        <g style="fill:var(--ikon-aksen,#e0531f)">
+          <circle cx="17" cy="31" r="3.6"/><circle cx="27" cy="31" r="3.6"/><circle cx="37" cy="31" r="3.6"/><circle cx="47" cy="31" r="3.6"/>
+          <circle cx="17" cy="42" r="3.6"/><circle cx="27" cy="42" r="3.6"/>
+        </g>
+        <circle cx="37" cy="42" r="3.6"/><circle cx="47" cy="42" r="3.6"/>
+      </g>
+    </symbol>
+    <symbol id="i-pulih" viewBox="0 0 64 64">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+        <path d="M17 30 C12 8 40 8 35 30"/>
+        <circle cx="26" cy="40" r="15" style="fill:var(--ikon-latar,#fff)"/>
+        <circle cx="45" cy="22" r="11" style="fill:var(--ikon-aksen,#e0531f)" stroke="none"/>
+        <path d="M45 16 v12 M39 22 h12" style="stroke:var(--ikon-latar,#fff)" stroke-width="3" stroke-linecap="round"/>
+      </g>
+    </symbol>
+    <symbol id="i-panah" viewBox="0 0 24 24">
+      <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="lewati" href="#utama">Langsung ke isi</a>
+
+<!-- ============ NAVIGASI ============ -->
+<header class="nav" id="atas">
+  <div class="nav-dekor" aria-hidden="true">
+    <svg viewBox="0 0 340 260" preserveAspectRatio="xMidYMid slice"><use href="#il-rak"/></svg>
+  </div>
+  <div class="wadah nav-isi">
+    <a class="logo" href="#atas" aria-label="Tumpu, ke atas">
+      <svg viewBox="0 0 32 24" aria-hidden="true"><rect x="0" y="4" width="6" height="16"/><rect x="26" y="4" width="6" height="16"/><rect x="6" y="10" width="20" height="4"/><rect x="13" y="14" width="6" height="10"/></svg>
+      <span>TUMPU</span>
+    </a>
+    <nav class="menu" id="menu" aria-label="Menu utama">
+      <a href="#paket">Paket</a>
+      <a href="#kelas">Kelas</a>
+      <a href="#langkah">Langkah</a>
+      <a href="#jam">Jam buka</a>
+      <a href="#tanya">Tanya</a>
+    </nav>
+    <a class="tombol tombol-aksen nav-daftar" href="#tanya" data-wa-paket="umum">Daftar <svg><use href="#i-panah"/></svg></a>
+    <button class="tombol tombol-garis nav-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+
+<main id="utama">
+
+<!-- ============ PITA ILUSTRASI ============ -->
+<section class="pita" aria-label="Sekilas isi Tumpu">
+  <div class="pita-jalur">
+    <figure class="pita-ubin pita-foto"><div class="foto" data-foto=""></div><figcaption><b>Lantai beban</b> 40 rak, tanpa antre</figcaption></figure>
+    <figure class="pita-ubin"><svg viewBox="0 0 220 180"><use href="#il-gelang"/></svg><figcaption><b>Sekali Mampir</b> Gelang loker dipinjamkan</figcaption></figure>
+    <figure class="pita-ubin pita-lebar"><svg viewBox="0 0 260 170"><use href="#il-kartu"/></svg><figcaption><b>Sebulan Penuh</b> Lebih hemat dari kunjungan ke-6</figcaption></figure>
+    <figure class="pita-ubin"><svg viewBox="0 0 200 200"><use href="#il-kettlebell"/></svg><figcaption><b>Kelas</b> 4 sampai 12 orang</figcaption></figure>
+    <figure class="pita-ubin"><svg viewBox="0 0 240 140"><use href="#il-roller"/></svg><figcaption><b>Latih + Pulih</b> Ruang pemulihan di lantai 2</figcaption></figure>
+    <figure class="pita-ubin"><svg viewBox="0 0 200 200"><use href="#il-piring"/></svg><figcaption><b>Piringan</b> 1,25 sampai 25 kg</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ HERO + KARTU HARGA ============ -->
+<section class="hero">
+  <div class="hero-foto foto" data-foto="">
+    <svg class="foto-cadangan" viewBox="0 0 420 300" aria-hidden="true"><use href="#il-halter"/></svg>
+    <div class="hero-teks">
+      <h1>Angkat sekuatnya,<br>pulihnya kami temani.</h1>
+      <p>Gym bebas, kelas harian, dan ruang pemulihan di Yogyakarta.<br>Daftar lewat WhatsApp, bayar di meja depan.</p>
+    </div>
+  </div>
+
+  <div class="hero-harga">
+    <div class="harga-kepala">
+      <h2>Mau mulai dari mana?</h2>
+      <a href="#paket" class="tautan">Bandingkan isinya</a>
+    </div>
+    <div class="harga-grid">
+      <article class="harga-kartu kartu-putih">
+        <div class="ikon-cincin"><svg><use href="#i-tiket"/></svg></div>
+        <h3>Sekali Mampir</h3>
+        <p class="harga"><span>Rp</span>40.000</p>
+        <p class="harga-ket"><b>satu kunjungan</b>Cocok untuk coba dulu</p>
+        <a class="harga-tombol" href="#tanya" data-wa-paket="Sekali Mampir">Coba sekali <svg><use href="#i-panah"/></svg></a>
+      </article>
+      <article class="harga-kartu kartu-aksen">
+        <div class="ikon-cincin"><svg><use href="#i-kartucap"/></svg></div>
+        <h3>Sebulan Penuh</h3>
+        <p class="harga"><span>Rp</span>260.000</p>
+        <p class="harga-ket"><b>per 30 hari</b>Lebih hemat dari kunjungan ke-6</p>
+        <a class="harga-tombol" href="#tanya" data-wa-paket="Sebulan Penuh">Ambil Sebulan <svg><use href="#i-panah"/></svg></a>
+      </article>
+      <article class="harga-kartu kartu-hitam">
+        <div class="ikon-cincin"><svg><use href="#i-pulih"/></svg></div>
+        <h3>Latih + Pulih</h3>
+        <p class="harga"><span>Rp</span>480.000</p>
+        <p class="harga-ket"><b>per 30 hari</b>Gym, kelas, dan sesi pemulihan</p>
+        <a class="harga-tombol" href="#tanya" data-wa-paket="Latih + Pulih">Ambil Latih + Pulih <svg><use href="#i-panah"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEKS GULIR ============ -->
+<section class="gulir wadah">
+  <p class="gulir-teks" data-reveal>Otot yang bekerja keras juga butuh dirawat. Di Tumpu, pelatih, ahli gizi, dan fisioterapis duduk di satu meja, jadi program latihanmu ikut menyesuaikan saat badanmu minta istirahat.</p>
+  <figure class="gulir-gambar">
+    <svg viewBox="0 0 340 260"><rect width="340" height="260" fill="url(#kisi)"/><use href="#il-rak"/></svg>
+    <figcaption class="label-garis">Sandaran<span></span></figcaption>
+  </figure>
+</section>
+
+<!-- ============ DETAIL PAKET ============ -->
+<section class="paket wadah" id="paket">
+  <div class="judul-seksi">
+    <h2>Isi tiap paket, tanpa huruf kecil.</h2>
+    <p>Semua paket bisa dipakai sejak hari pertama. Tidak ada biaya pendaftaran.</p>
+  </div>
+  <div class="paket-grid">
+    <article class="paket-panel">
+      <span class="paket-label">Untuk mencoba</span>
+      <div class="paket-gambar"><svg viewBox="0 0 220 180"><use href="#il-gelang"/></svg></div>
+      <h3>Sekali Mampir</h3>
+      <p>Datang kapan saja di jam buka. Gelang loker dan handuk kecil dipinjamkan.</p>
+      <dl class="paket-isi">
+        <div><dt>Lantai gym</dt><dd>Seharian</dd></div>
+        <div class="arsir"><dt>Kelas grup</dt><dd>Bayar terpisah</dd></div>
+        <div class="arsir"><dt>Cek komposisi</dt><dd>Tidak termasuk</dd></div>
+        <div><dt>Sesi pemulihan</dt><dd>Tidak termasuk</dd></div>
+      </dl>
+      <p class="paket-harga">Rp40.000 <small>sekali datang</small></p>
+      <a class="tombol tombol-hitam blok" href="#tanya" data-wa-paket="Sekali Mampir">Coba sekali <svg><use href="#i-panah"/></svg></a>
+    </article>
+
+    <article class="paket-panel">
+      <span class="paket-label">Paling sering dipilih</span>
+      <div class="paket-gambar"><svg viewBox="0 0 260 170"><use href="#il-kartu"/></svg></div>
+      <h3>Sebulan Penuh</h3>
+      <p>Masuk sesering yang kamu mau selama jam buka, 30 hari sejak kartu aktif.</p>
+      <dl class="paket-isi">
+        <div><dt>Lantai gym</dt><dd>Sepuasnya</dd></div>
+        <div><dt>Kelas grup</dt><dd>Harga anggota</dd></div>
+        <div><dt>Cek komposisi</dt><dd>1 kali</dd></div>
+        <div class="arsir"><dt>Sesi pemulihan</dt><dd>Tidak termasuk</dd></div>
+      </dl>
+      <p class="paket-harga">Rp260.000 <small>per 30 hari</small></p>
+      <a class="tombol tombol-aksen blok" href="#tanya" data-wa-paket="Sebulan Penuh">Ambil Sebulan <svg><use href="#i-panah"/></svg></a>
+    </article>
+
+    <article class="paket-panel paket-gelap">
+      <span class="paket-label">Latihan dan pemulihan</span>
+      <div class="paket-gambar"><svg viewBox="0 0 240 140"><use href="#il-roller"/></svg></div>
+      <h3>Latih + Pulih</h3>
+      <p>Program latihan disusun bareng fisioterapis, dicek ulang tiap dua minggu.</p>
+      <dl class="paket-isi">
+        <div><dt>Lantai gym</dt><dd>Sepuasnya</dd></div>
+        <div><dt>Kelas grup</dt><dd>3 kelas</dd></div>
+        <div><dt>Cek komposisi</dt><dd>2 kali</dd></div>
+        <div><dt>Sesi pemulihan</dt><dd>2 sesi</dd></div>
+      </dl>
+      <p class="paket-harga">Rp480.000 <small>per 30 hari</small></p>
+      <a class="tombol tombol-aksen blok" href="#tanya" data-wa-paket="Latih + Pulih">Ambil Latih + Pulih <svg><use href="#i-panah"/></svg></a>
+    </article>
+  </div>
+</section>
+
+<!-- ============ KELAS ============ -->
+<section class="kelas" id="kelas">
+  <div class="wadah">
+    <div class="judul-seksi">
+      <h2>Kelas kecil, pelatih hafal namamu.</h2>
+      <p>Paling banyak 12 orang per kelas. Pesan tempat lewat formulir di bawah.</p>
+    </div>
+    <ol class="kelas-daftar">
+      <li><span class="kelas-jam">06.30</span><div><h3>Sirkuit Pagi</h3><p>45 menit, semua tingkat</p></div><span class="kelas-hari">Sen · Rab · Jum</span></li>
+      <li><span class="kelas-jam">17.00</span><div><h3>Angkat Dasar</h3><p>Teknik squat, deadlift, bench. Maks 6 orang</p></div><span class="kelas-hari">Sel · Kam</span></li>
+      <li><span class="kelas-jam">18.30</span><div><h3>Tinju Kebugaran</h3><p>Sarung tangan disediakan</p></div><span class="kelas-hari">Sen · Kam</span></li>
+      <li><span class="kelas-jam">08.00</span><div><h3>Mobilitas &amp; Peregangan</h3><p>Dipandu fisioterapis</p></div><span class="kelas-hari">Sab · Min</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ LANGKAH ============ -->
+<section class="langkah" id="langkah">
+  <figure class="langkah-gambar">
+    <svg viewBox="0 0 420 300"><rect width="420" height="300" fill="url(#kisi)"/><use href="#il-halter"/></svg>
+  </figure>
+  <div class="langkah-teks">
+    <h2>Empat langkah sampai angkatan pertama.</h2>
+    <ol class="langkah-daftar">
+      <li><h3>Pilih paket</h3><p>Sekali Mampir kalau masih ragu. Sebulan Penuh atau Latih + Pulih kalau sudah mantap.</p></li>
+      <li><h3>Kirim pesan WhatsApp</h3><p>Pesannya sudah kami tuliskan, kamu tinggal mengisi nama.</p></li>
+      <li><h3>Datang dan bayar di meja depan</h3><p>Bawa sepatu bersih. Loker dan handuk kecil sudah ada.</p></li>
+      <li><h3>Kenalan dengan pelatih</h3><p>Kunjungan pertama ditemani 20 menit untuk cek gerakan dasar.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ JAM BUKA ============ -->
+<section class="jam" id="jam">
+  <div class="wadah">
+    <div class="judul-seksi judul-terang">
+      <h2 id="jam-judul">Buka setiap hari.</h2>
+      <p>Titik oranye menunjukkan jam sekarang di Yogyakarta (WIB). Sesi pemulihan perlu janji dulu.</p>
+    </div>
+    <div class="jam-garis" aria-hidden="true">
+      <div class="jam-rel"><span class="jam-titik" id="jam-titik"></span></div>
+      <div class="jam-skala"><span>06.00</span><span>08.00</span><span>10.00</span><span>12.00</span><span>14.00</span><span>16.00</span><span>18.00</span><span>20.00</span><span>22.00</span></div>
+    </div>
+    <div class="jam-bawah">
+      <table class="jam-tabel">
+        <tbody>
+          <tr data-hari="1,2,3,4,5"><th>Senin sampai Jumat</th><td>06.00 sampai 22.00</td></tr>
+          <tr data-hari="6"><th>Sabtu</th><td>07.00 sampai 20.00</td></tr>
+          <tr data-hari="0"><th>Minggu</th><td>07.00 sampai 18.00</td></tr>
+          <tr><th>Pemulihan, dengan janji</th><td>09.00 sampai 19.00</td></tr>
+        </tbody>
+      </table>
+      <div class="jam-lokasi">
+        <span class="kecil">Lokasi</span>
+        <p class="alamat">Jl. Contoh Tumpu No. 7, Yogyakarta (alamat contoh)</p>
+        <div class="baris-tombol">
+          <a class="tombol tombol-aksen" href="https://www.google.com/maps/search/?api=1&amp;query=Yogyakarta" target="_blank" rel="noopener">Buka peta <svg><use href="#i-panah"/></svg></a>
+          <a class="tombol tombol-garis-terang" href="#tanya" data-wa-paket="arah">Tanya arah</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <svg class="jam-dekor" viewBox="0 0 900 200" preserveAspectRatio="xMinYMax meet" aria-hidden="true">
+    <use href="#il-rak" x="0" y="0" width="260" height="200"/>
+    <use href="#il-bangku" x="250" y="90" width="200" height="110"/>
+    <use href="#il-kettlebell" x="440" y="110" width="90" height="90"/>
+    <use href="#il-piring" x="520" y="100" width="100" height="100"/>
+  </svg>
+</section>
+
+<!-- ============ FAQ + FORMULIR ============ -->
+<section class="tanya wadah" id="tanya">
+  <div class="tanya-kiri">
+    <h2>Ada yang belum jelas?</h2>
+    <div class="faq">
+      <details open>
+        <summary>Belum pernah ke gym, harus mulai dari mana?</summary>
+        <p>Ambil Sekali Mampir dulu. Di kunjungan pertama pelatih menemani 20 menit untuk mengecek gerakan dasar dan menyarankan program awal.</p>
+      </details>
+      <details>
+        <summary>Boleh datang tanpa jadi anggota?</summary>
+        <p>Boleh. Sekali Mampir berlaku seharian penuh selama jam buka.</p>
+      </details>
+      <details>
+        <summary>Pelatih pribadi termasuk di paket?</summary>
+        <p>Tidak. Pelatih lantai siap membantu gratis, sedangkan sesi pribadi dipesan terpisah.</p>
+      </details>
+      <details>
+        <summary>Sesi pemulihan perlu rujukan dokter?</summary>
+        <p>Tidak perlu untuk pegal dan cedera ringan. Untuk cedera berat, bawa catatan dokter supaya fisioterapis bisa menyesuaikan.</p>
+      </details>
+      <details>
+        <summary>Kelas harus pesan dulu?</summary>
+        <p>Sebaiknya iya, karena kursinya terbatas. Pesan lewat formulir di samping, pilih "Ikut kelas".</p>
+      </details>
+      <details>
+        <summary>Apa saja yang perlu dibawa?</summary>
+        <p>Sepatu bersih, botol minum, dan baju ganti. Loker, handuk kecil, dan air isi ulang sudah tersedia.</p>
+      </details>
+    </div>
+    <svg class="tanya-dekor" viewBox="0 0 240 140" aria-hidden="true"><use href="#il-bangku"/></svg>
+  </div>
+
+  <div class="tanya-kanan">
+    <p class="tanya-pengantar">Yang sering ditanyakan sudah dijawab di kiri. Sisanya tulis di sini, pesannya terkirim ke WhatsApp kami.</p>
+    <form class="form-wa" id="form-wa" novalidate>
+      <div class="form-kepala">
+        <span>Saya mau</span>
+        <div class="tab" role="tablist" aria-label="Jenis pesan">
+          <button type="button" role="tab" aria-selected="true" data-tab="anggota">Jadi anggota</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="kelas">Ikut kelas</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="pulih">Tanya pemulihan</button>
+        </div>
+        <svg class="form-dekor" viewBox="0 0 200 200" aria-hidden="true"><use href="#il-kettlebell"/></svg>
+      </div>
+      <div class="form-isi">
+        <label>Nama<input name="nama" required autocomplete="name" placeholder="Contoh: Sekar"></label>
+        <label>WhatsApp atau email<input name="kontak" autocomplete="tel" placeholder="Contoh: 0812 0000 0000"></label>
+        <label class="hanya-anggota">Paket
+          <select name="paket">
+            <option>Sekali Mampir</option>
+            <option selected>Sebulan Penuh</option>
+            <option>Latih + Pulih</option>
+            <option>Belum tahu, mau tanya dulu</option>
+          </select>
+        </label>
+        <label class="hanya-kelas" hidden>Kelas
+          <select name="kelas">
+            <option>Sirkuit Pagi</option>
+            <option>Angkat Dasar</option>
+            <option>Tinju Kebugaran</option>
+            <option>Mobilitas &amp; Peregangan</option>
+          </select>
+        </label>
+        <label><span id="label-pesan">Ada pertanyaan?</span><textarea name="pesan" rows="3" placeholder="Contoh: Ada tempat parkir motor?"></textarea></label>
+        <p class="form-galat" id="form-galat" role="alert" hidden>Isi nama dulu ya, supaya kami tahu menyapa siapa.</p>
+        <button class="tombol tombol-aksen blok" type="submit">Kirim lewat WhatsApp <svg><use href="#i-panah"/></svg></button>
+        <p class="kecil">Tombol ini membuka WhatsApp dengan pesan yang sudah terisi. Tidak ada data yang kami simpan di halaman ini.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="kaki">
+  <div class="wadah kaki-atas">
+    <p class="kaki-judul">Bebannya sudah siap.<br>Tinggal kamu angkat.</p>
+    <div class="kaki-kolom">
+      <h4>Mulai</h4>
+      <a href="#paket">Paket</a><a href="#langkah">Langkah daftar</a><a href="#kelas">Kelas</a>
+    </div>
+    <div class="kaki-kolom">
+      <h4>Informasi</h4>
+      <a href="#jam">Jam buka</a><a href="#tanya">Tanya jawab</a>
+    </div>
+    <div class="kaki-kolom">
+      <h4>Hubungi</h4>
+      <a href="#tanya" data-wa-paket="umum">WhatsApp</a>
+      <span>(0274) 000 000 (contoh)</span>
+      <span>halo@tumpu.example</span>
+      <span>Jl. Contoh Tumpu No. 7, Yogyakarta</span>
+    </div>
+  </div>
+  <div class="kaki-panggung" aria-hidden="true">
+    <svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice">
+      <rect width="1200" height="300" fill="url(#kisi)"/>
+      <use href="#il-rak" x="20" y="40" width="340" height="260"/>
+      <use href="#il-bangku" x="360" y="160" width="240" height="140"/>
+      <use href="#il-rak" x="600" y="40" width="340" height="260"/>
+      <use href="#il-piring" x="950" y="150" width="120" height="120"/>
+      <use href="#il-kettlebell" x="1070" y="190" width="100" height="100"/>
+    </svg>
+    <p class="wordmark">TUMPU</p>
+  </div>
+  <div class="wadah kaki-bawah">
+    <span>© 2026 Tumpu. Halaman contoh untuk latihan: nama, harga, jadwal, alamat, dan kontak belum asli.</span>
+    <span id="kredit-foto">Ilustrasi digambar khusus untuk halaman ini</span>
+  </div>
+</footer>
+
+<script>
+/* TUMPU: interaksi halaman. Tanpa pustaka luar. */
+(function () {
+  "use strict";
+
+  /* ---------- Pengaturan: ganti sebelum dipakai sungguhan ---------- */
+  var KONFIG = {
+    nomorWa: "6281200000000",        // nomor contoh, format internasional tanpa "+"
+    namaGym: "Tumpu",
+    zonaWaktu: "Asia/Jakarta",
+    // jam buka per hari (0 = Minggu). [buka, tutup] dalam jam desimal
+    jadwal: { 0: [7, 18], 1: [6, 22], 2: [6, 22], 3: [6, 22], 4: [6, 22], 5: [6, 22], 6: [7, 20] },
+    skala: [6, 22]                   // rentang garis waktu
+  };
+
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+
+  /* ---------- 1. Barcode kartu anggota (deterministik) ---------- */
+  function barcode() {
+    $$("symbol .barcode").forEach(function (g) {
+      var x = +g.dataset.x, y = +g.dataset.y, w = +g.dataset.w, h = +g.dataset.h;
+      var seed = 7, pos = x, ns = "http://www.w3.org/2000/svg";
+      while (pos < x + w - 2) {
+        seed = (seed * 9301 + 49297) % 233280;
+        var lebar = 1 + (seed % 3);
+        var r = document.createElementNS(ns, "rect");
+        r.setAttribute("x", pos); r.setAttribute("y", y);
+        r.setAttribute("width", lebar); r.setAttribute("height", h);
+        g.appendChild(r);
+        pos += lebar + 1 + ((seed >> 3) % 3);
+      }
+    });
+  }
+
+  /* ---------- 2. Slot foto: pakai foto kalau filenya ada ---------- */
+  function foto() {
+    var adaFoto = false;
+    $$(".foto[data-foto]").forEach(function (el) {
+      var src = el.getAttribute("data-foto");
+      if (!src) return;
+      var img = new Image();
+      img.onload = function () {
+        el.style.backgroundImage = "url(\"" + src + "\")";
+        el.classList.add("ada");
+        if (!adaFoto) {
+          adaFoto = true;
+          var k = $("#kredit-foto");
+          if (k) k.textContent = "Foto: Unsplash · Ilustrasi digambar khusus untuk halaman ini";
+        }
+      };
+      img.src = src;
+    });
+  }
+
+  /* ---------- 3. Pita ilustrasi berjalan tanpa putus ---------- */
+  function pita() {
+    var jalur = $(".pita-jalur");
+    if (!jalur) return;
+    $$(".pita-ubin", jalur).forEach(function (u) {
+      var c = u.cloneNode(true);
+      c.setAttribute("aria-hidden", "true");
+      jalur.appendChild(c);
+    });
+  }
+
+  /* ---------- 4. Menu ponsel ---------- */
+  function menuPonsel() {
+    var btn = $(".nav-menu"), menu = $("#menu");
+    if (!btn || !menu) return;
+    btn.addEventListener("click", function () {
+      var buka = menu.classList.toggle("buka");
+      btn.setAttribute("aria-expanded", String(buka));
+      btn.textContent = buka ? "Tutup" : "Menu";
+    });
+    $$("a", menu).forEach(function (a) {
+      a.addEventListener("click", function () {
+        menu.classList.remove("buka");
+        btn.setAttribute("aria-expanded", "false");
+        btn.textContent = "Menu";
+      });
+    });
+  }
+
+  /* ---------- 5. Penanda menu aktif (scroll-spy) ---------- */
+  function scrollSpy() {
+    if (!("IntersectionObserver" in window)) return;
+    var tautan = $$("#menu a");
+    var peta = {};
+    tautan.forEach(function (a) { peta[a.getAttribute("href").slice(1)] = a; });
+    var io = new IntersectionObserver(function (entri) {
+      entri.forEach(function (e) {
+        if (e.isIntersecting && peta[e.target.id]) {
+          tautan.forEach(function (a) { a.classList.remove("aktif"); });
+          peta[e.target.id].classList.add("aktif");
+        }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    Object.keys(peta).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+  }
+
+  /* ---------- 6. Teks menebal kata per kata saat digulir ---------- */
+  function revealWords() {
+    $$("[data-reveal]").forEach(function (el) {
+      var kata = el.textContent.trim().split(/\s+/);
+      el.innerHTML = kata.map(function (k) { return "<span class=\"kata\">" + k + "</span>"; }).join(" ");
+      el.setAttribute("aria-label", kata.join(" "));
+      var span = $$(".kata", el);
+      function hitung() {
+        var r = el.getBoundingClientRect(), vh = window.innerHeight;
+        // 0 saat atas teks di 85% layar, 1 saat bawah teks di 45% layar
+        var awal = vh * 0.85, akhir = vh * 0.45;
+        var p = (awal - r.top) / (awal - akhir + r.height);
+        p = Math.max(0, Math.min(1, p));
+        var n = Math.round(p * span.length);
+        span.forEach(function (s, i) { s.classList.toggle("nyala", i < n); });
+      }
+      window.addEventListener("scroll", hitung, { passive: true });
+      window.addEventListener("resize", hitung);
+      hitung();
+    });
+  }
+
+  /* ---------- 7. Elemen muncul halus ---------- */
+  function muncul() {
+    if (!("IntersectionObserver" in window)) return;
+    var target = $$(".paket-panel, .kelas-daftar li, .langkah-daftar li, .judul-seksi");
+    var io = new IntersectionObserver(function (entri) {
+      entri.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("terlihat"); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    target.forEach(function (el) { el.classList.add("muncul"); io.observe(el); });
+  }
+
+  /* ---------- 8. Jam buka dengan penanda jam sekarang (WIB) ---------- */
+  function waktuWib() {
+    var f = new Intl.DateTimeFormat("en-GB", { timeZone: KONFIG.zonaWaktu, weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false });
+    var bagian = {};
+    f.formatToParts(new Date()).forEach(function (p) { bagian[p.type] = p.value; });
+    var hari = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(bagian.weekday);
+    var jam = (+bagian.hour % 24) + (+bagian.minute) / 60;
+    return { hari: hari, jam: jam };
+  }
+  function fmt(j) {
+    var h = Math.floor(j), m = Math.round((j - h) * 60);
+    return (h < 10 ? "0" : "") + h + "." + (m < 10 ? "0" : "") + m;
+  }
+  function jamBuka() {
+    var judul = $("#jam-judul"), titik = $("#jam-titik");
+    if (!judul) return;
+    function perbarui() {
+      var t = waktuWib(), j = KONFIG.jadwal[t.hari];
+      if (t.jam >= j[0] && t.jam < j[1]) {
+        judul.textContent = "Buka sekarang, sampai " + fmt(j[1]) + ".";
+      } else if (t.jam < j[0]) {
+        judul.textContent = "Belum buka. Hari ini mulai " + fmt(j[0]) + ".";
+      } else {
+        var besok = KONFIG.jadwal[(t.hari + 1) % 7];
+        judul.textContent = "Sudah tutup. Besok buka " + fmt(besok[0]) + ".";
+      }
+      var s = KONFIG.skala;
+      if (t.jam >= s[0] && t.jam <= s[1]) {
+        titik.hidden = false;
+        titik.style.left = ((t.jam - s[0]) / (s[1] - s[0]) * 100) + "%";
+      } else {
+        titik.hidden = true;
+      }
+      $$(".jam-tabel tr[data-hari]").forEach(function (tr) {
+        tr.classList.toggle("hari-ini", tr.dataset.hari.split(",").indexOf(String(t.hari)) > -1);
+      });
+    }
+    perbarui();
+    setInterval(perbarui, 60 * 1000);
+  }
+
+  /* ---------- 9. Formulir bertab yang mengirim lewat WhatsApp ---------- */
+  function urlWa(teks) {
+    return "https://wa.me/" + KONFIG.nomorWa + "?text=" + encodeURIComponent(teks);
+  }
+  function formWa() {
+    var form = $("#form-wa");
+    if (!form) return;
+    var tab = $$(".tab button", form), jenis = "anggota";
+    var labelPesan = $("#label-pesan", form), galat = $("#form-galat", form);
+    var teksLabel = { anggota: "Ada pertanyaan?", kelas: "Hari yang kamu incar", pulih: "Ceritakan keluhanmu" };
+    var contoh = { anggota: "Contoh: Ada tempat parkir motor?", kelas: "Contoh: Kamis sore, berdua dengan teman", pulih: "Contoh: Lutut kanan nyeri setelah lari" };
+
+    function pilih(j) {
+      jenis = j;
+      tab.forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.tab === j)); });
+      $(".hanya-anggota", form).hidden = j !== "anggota";
+      $(".hanya-kelas", form).hidden = j !== "kelas";
+      labelPesan.textContent = teksLabel[j];
+      form.pesan.placeholder = contoh[j];
+    }
+    tab.forEach(function (b) { b.addEventListener("click", function () { pilih(b.dataset.tab); }); });
+
+    // tombol paket di halaman: isi pilihan formulir lalu gulir ke formulir
+    $$("[data-wa-paket]").forEach(function (a) {
+      a.addEventListener("click", function () {
+        var p = a.dataset.waPaket;
+        if (p === "arah") { pilih("anggota"); form.pesan.value = "Halo, saya mau tanya arah ke " + KONFIG.namaGym + "."; return; }
+        pilih("anggota");
+        if (p !== "umum") form.paket.value = p;
+        setTimeout(function () { form.nama.focus({ preventScroll: true }); }, 500);
+      });
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var nama = form.nama.value.trim();
+      if (!nama) {
+        galat.hidden = false;
+        form.nama.setAttribute("aria-invalid", "true");
+        form.nama.focus();
+        return;
+      }
+      galat.hidden = true;
+      form.nama.removeAttribute("aria-invalid");
+      var baris = ["Halo " + KONFIG.namaGym + ", saya " + nama + "."];
+      if (jenis === "anggota") baris.push("Saya mau jadi anggota, paket: " + form.paket.value + ".");
+      if (jenis === "kelas") baris.push("Saya mau ikut kelas: " + form.kelas.value + ".");
+      if (jenis === "pulih") baris.push("Saya mau tanya soal sesi pemulihan.");
+      if (form.pesan.value.trim()) baris.push(form.pesan.value.trim());
+      if (form.kontak.value.trim()) baris.push("Kontak saya: " + form.kontak.value.trim());
+      window.open(urlWa(baris.join("\n")), "_blank", "noopener");
+    });
+  }
+
+  /* ---------- Jalankan ---------- */
+  barcode();
+  foto();
+  pita();
+  menuPonsel();
+  scrollSpy();
+  revealWords();
+  muncul();
+  jamBuka();
+  formWa();
+
+  // dipakai uji otomatis (tools/uji.js)
+  window.__tumpu = { urlWa: urlWa, waktuWib: waktuWib, fmt: fmt, KONFIG: KONFIG };
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+# 030.Vibe_Coding: replika landing page gym "TUMPU"
+
+Bedah dan replika sebuah hasil *vibe coding* (landing page gym "RANGKA" dari video
+TikTok) yang dibuat dengan Claude. Replika memakai struktur dan teknik yang sama,
+tapi merek, teks, dan ilustrasinya orisinal: **TUMPU**, gym fiktif di Yogyakarta.
+
+- **[ANALISA.md](ANALISA.md)**: cara halaman aslinya dibuat, bedah per seksi,
+  urutan prompt yang bisa dipakai ulang, dan catatan biaya.
+- **[index.html](index.html)**: replikanya. Buka langsung di browser, tanpa server.
+
+![Tampilan desktop](docs/tangkapan/desktop-atas.jpg)
+
+## Isi folder
+
+| Path | Isi |
+|---|---|
+| `index.html` | Halaman + pustaka ilustrasi SVG (`<symbol>`, pola arsiran) |
+| `css/style.css` | Sistem desain (hitam, kertas, oranye), tata letak, responsif |
+| `js/main.js` | Barcode kartu, slot foto, pita berjalan, menu ponsel, scroll-spy, teks menebal saat digulir, jam buka WIB, formulir WhatsApp |
+| `tools/olah_foto.py` | Olah foto jadi hitam-putih, kontras, digelapkan, dipotong per slot |
+| `tools/bundel.py` | Gabungkan semuanya jadi satu file `dist/tumpu.html` + `dist/tumpu-situs.zip` |
+| `dist/` | Hasil bundel terakhir (satu file, siap dikirim atau di-hosting) |
+| `docs/tangkapan/` | Tangkapan layar desktop (1366 px) dan ponsel (390 px) |
+
+## Mengganti data contoh
+
+Semua nama, harga, jadwal, alamat, dan kontak adalah **contoh**.
+
+1. Nomor WhatsApp dan jam buka: ubah `KONFIG` di awal `js/main.js`
+   (`nomorWa` ditulis format internasional tanpa `+`, contoh `6281234567890`).
+2. Teks dan harga: ubah langsung di `index.html`.
+3. Warna: ubah variabel `--hitam`, `--kertas`, `--aksen` di awal `css/style.css`.
+
+## Menambahkan foto
+
+Halaman sudah punya dua slot foto (`hero` dan `pita`). Selama fotonya belum ada,
+slot menampilkan latar gelap dengan ilustrasi halter. Untuk memasang foto:
+
+```bash
+pip install pillow
+python3 tools/olah_foto.py foto-latihan.jpg hero
+python3 tools/olah_foto.py foto-rak.jpg pita --gelap 0.75
+```
+
+Hasilnya tersimpan di `assets/foto/` dan otomatis dipakai halaman. Kalau memakai
+foto Unsplash, kredit "Foto: Unsplash" di footer muncul sendiri; cantumkan juga nama
+fotografernya bila memungkinkan.
+
+## Membuat satu file HTML
+
+```bash
+python3 tools/bundel.py
+```
+
+CSS, JS, dan foto (base64) ditanam ke `dist/tumpu.html`, sama seperti teknik
+`rangka.html` di video. `dist/tumpu-situs.zip` siap diunggah ke hosting statis
+(Netlify, Vercel, GitHub Pages).
+
+Huruf *Archivo* dimuat dari Google Fonts; tanpa internet halaman memakai huruf
+cadangan sistem.
