@@ -11,7 +11,7 @@
 // - Seret untuk memutar, berputar pelan saat diam. Kalau pengguna memilih
 //   "kurangi gerakan", benda diam dan hanya bergerak saat diseret.
 // - Kalau WebGL tidak ada atau modul gagal dimuat, gambar SVG tetap tampil.
-import * as THREE from "./vendor/three/three.module.min.js";
+import * as THREE from "../../shared/vendor/three/three.module.min.js";
 import { WARNA, bangunBenda } from "./benda3d.js";
 import { buatHalter } from "./halter3d.js";
 

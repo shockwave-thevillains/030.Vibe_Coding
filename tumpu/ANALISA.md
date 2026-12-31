@@ -221,7 +221,7 @@ Sesi kreator memakan ±US$58 dalam ±2,5 jam dengan Opus tingkat Extra dan
 
 Folder ini berisi replika dengan **struktur dan teknik yang sama** tapi merek,
 copy, dan ilustrasi orisinal: **TUMPU**, gym fiktif di Yogyakarta. Lihat
-[README.md](README.md) untuk cara membuka dan membangun file tunggalnya.
+[README.md](../README.md) untuk cara membuka dan membangun file tunggalnya.
 
 Pemetaan teknik RANGKA → TUMPU:
 

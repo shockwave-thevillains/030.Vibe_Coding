@@ -1,0 +1,6 @@
+three.js 0.172.0 (MIT), disalin dari paket npm three@0.172.0:
+- build/three.module.min.js dan build/three.core.min.js
+- addons/: sebagian examples/jsm (RoomEnvironment, EffectComposer, RenderPass,
+  UnrealBloomPass, OutputPass, RoundedBoxGeometry, BufferGeometryUtils, dan shader yang dipakainya),
+  tidak diubah. Addons mengimpor "three", jadi halaman yang memakainya perlu import map
+  {"three": ".../three.module.min.js"}.

@@ -1,123 +1,96 @@
-# 030.Vibe_Coding: replika landing page gym "TUMPU"
+# 030.Vibe_Coding: tiga web latihan dalam satu repo
 
-Bedah dan replika sebuah hasil *vibe coding* (landing page gym "RANGKA" dari video
-TikTok) yang dibuat dengan Claude. Replika memakai struktur dan teknik yang sama,
-tapi merek, teks, dan ilustrasinya orisinal: **TUMPU**, gym fiktif di Yogyakarta.
+Repo latihan *vibe coding*: membedah hasil web buatan AI lalu membuat replika dan
+variasinya sendiri. Halaman awal berisi tiga kartu, masing-masing membuka satu web.
+Semua merek, harga, alamat, dan kontak adalah **contoh** (bisnis fiktif).
 
-- **[ANALISA.md](ANALISA.md)**: cara halaman aslinya dibuat, bedah per seksi,
-  urutan prompt yang bisa dipakai ulang, dan catatan biaya.
-- **[index.html](index.html)**: replikanya. Buka langsung di browser, tanpa server.
+| Web | Folder | Isi singkat |
+|---|---|---|
+| **TUMPU** (gym, Yogyakarta) | [`tumpu/`](tumpu/) | Replika landing page gym dari video TikTok. Gaya sketsa, three.js garis, halter dirakit saat digulir. Bedahnya di [`tumpu/ANALISA.md`](tumpu/ANALISA.md). |
+| **Embun Seduh** (kedai kopi, Bandung) | [`kafe/`](kafe/) | Hero three.js: cangkir keramik di meja kayu. Saat digulir, teko susu masuk, susu dituang, dan gambar rosetta terbentuk di permukaan latte. |
+| **Bara Loyang** (pizza kayu bakar, Semarang) | [`pizza/`](pizza/) | Hero three.js: bola adonan dibentangkan, saus, keju jatuh lalu meleleh, topping, dipanggang di depan tungku menyala, lalu satu potong ditarik dengan helai keju. |
 
-![Tampilan desktop](docs/tangkapan/desktop-atas.jpg)
+![Halaman awal](docs/tangkapan/awal-desktop.jpg)
 
-## Isi folder
+## Alamat GitHub Pages
 
-| Path | Isi |
-|---|---|
-| `index.html` | Halaman + pustaka ilustrasi SVG (`<symbol>`, pola arsiran) |
-| `css/style.css` | Sistem desain (hitam, kertas, merah tua), tata letak, responsif |
-| `js/main.js` | Barcode kartu, slot foto, pita berjalan, menu ponsel, scroll-spy, teks menebal saat digulir, jam buka WIB, formulir WhatsApp |
-| `tools/gambar_vektor.py` | Gambar ilustrasi interior gym dan rak halter, ekspor semua ilustrasi ke `assets/ilustrasi/*.svg` |
-| `assets/ilustrasi/` | Semua ilustrasi sebagai file SVG mandiri (terang dan gelap) |
-| `js/tiga.js`, `js/benda3d.js`, `js/vendor/three/` | Benda 3D three.js langsung di halaman |
-| `tools/tiga/`, `tools/render_3d.py` | Perender SVG cadangan dari model yang sama |
-| `assets/3d/` | SVG cadangan (tanpa WebGL, `file://`, dan file tunggal) |
-| `favicon.svg`, `assets/ikon/`, `site.webmanifest` | Ikon tab browser, ikon layar utama ponsel |
-| `tools/olah_foto.py` | Opsional: olah foto jadi hitam-putih, kontras, digelapkan, dipotong |
-| `tools/bundel.py` | Gabungkan semuanya jadi satu file `dist/tumpu.html` + `dist/tumpu-situs.zip` |
-| `dist/` | Hasil bundel terakhir (satu file, siap dikirim atau di-hosting) |
-| `docs/tangkapan/` | Tangkapan layar desktop (1366 px) dan ponsel (390 px) |
+Setelah GitHub Pages diaktifkan dari branch `main`, folder akar (`/`):
 
-## Mengganti data contoh
+- Halaman awal: https://shockwave-thevillains.github.io/030.Vibe_Coding/
+- TUMPU: https://shockwave-thevillains.github.io/030.Vibe_Coding/tumpu/
+- Embun Seduh: https://shockwave-thevillains.github.io/030.Vibe_Coding/kafe/
+- Bara Loyang: https://shockwave-thevillains.github.io/030.Vibe_Coding/pizza/
 
-Semua nama, harga, jadwal, alamat, dan kontak adalah **contoh**.
+Semua tautan antarhalaman relatif (`tumpu/`, `../`), jadi tetap jalan di subfolder Pages.
 
-1. Nomor WhatsApp dan jam buka: ubah `KONFIG` di awal `js/main.js`.
-   Selama `nomorWa` kosong, halaman berjalan dalam **mode contoh**: formulir hanya
-   menampilkan pratinjau pesan dan tidak membuka WhatsApp. Isi dengan nomor asli
-   (format internasional tanpa `+`, contoh `6281234567890`) untuk mengaktifkannya.
-4. Label "Proyek latihan, bukan gym sungguhan" di paling atas: hapus elemen
-   `.label-latihan` di `index.html` kalau halaman dipakai untuk bisnis sungguhan.
-2. Teks dan harga: ubah langsung di `index.html`.
-3. Warna: ubah variabel `--hitam`, `--kertas`, `--aksen` di awal `css/style.css`.
+## Membuka di komputer sendiri
 
-## Benda 3D (three.js langsung)
-
-Benda di pita atas dan di kartu paket (kartu anggota, gelang loker, kettlebell,
-foam roller, piringan, halter) adalah **model three.js yang hidup di halaman**:
-bergoyang pelan, bisa diseret untuk diputar, dan sedikit membesar saat disentuh
-kursor. Gayanya sketsa: shader sendiri (bidang terang, arsiran di sisi gelap),
-garis tepi, dan siluet hitam, dengan aksen merah tua.
-
-- `js/benda3d.js`: model semua benda (dipakai halaman dan perender SVG).
-- `js/tiga.js`: satu `WebGLRenderer` bersama di satu kanvas, tiap kotak digambar
-  di posisinya sendiri (scissor). Baru dibuat saat kotak 3D pertama terlihat,
-  hanya menggambar yang terlihat, pixel ratio dibatasi 1,5 untuk ponsel.
-  "Kurangi gerakan" di sistem membuat benda diam kecuali diseret.
-- `js/halter3d.js`: halter besar di seksi "Empat langkah". Saat digulir,
-  piringan yang terpencar (gaya sketsa berarsir) meluncur ke batang satu per satu,
-  lalu bahannya berubah menjadi karet hitam, pegangan merah, dan kerah krom.
-  Nomor langkah ikut menyala sesuai progres. Ketuk halter untuk membongkar dan
-  merakit ulang. Benda di pita dan kartu paket merenggang (terbongkar) saat
-  disentuh kursor atau diseret.
-- `js/vendor/three/`: three.js **0.172.0** (MIT) disalin ke repo, jadi tidak
-  bergantung pada CDN.
-
-**Cadangan SVG.** Kalau WebGL tidak ada, atau halaman dibuka langsung sebagai file
-(`file://`, browser memblokir modul JavaScript di sana), benda tampil sebagai SVG
-hasil render three.js di `assets/3d/`. Untuk melihat versi 3D di komputer sendiri,
-jalankan server kecil lalu buka `http://localhost:8000`:
+Adegan 3D memakai modul JavaScript (`<script type="module">` dan import map). Browser
+**memblokir modul kalau `index.html` dibuka langsung sebagai file** (`file://`), jadi
+jalankan server kecil dari akar repo:
 
 ```bash
 python3 -m http.server 8000
+# buka http://localhost:8000/
 ```
 
-File tunggal `dist/tumpu.html` juga memakai cadangan SVG, karena menanam three.js
-(sekitar 700 kB) akan membuatnya hampir dua kali lebih besar.
+Kalau dibuka sebagai file atau di browser tanpa WebGL, halaman tetap tampil dengan
+gambar cadangan (poster JPG untuk kafe dan pizza, SVG untuk TUMPU).
 
-Membuat ulang SVG cadangan (butuh WebKitGTK: python3-gi, gir1.2-webkit2-4.1):
+## Struktur
+
+```
+index.html, css/hub.css, js/hub.js   halaman awal + pratinjau 3D tiap kartu
+favicon.svg
+shared/
+  vendor/three/                      three.js 0.172.0 (MIT) + sebagian addons, dipakai bersama
+  js/dasar.js                        renderer "foto" (ACES, sRGB, bayangan lembut), RoomEnvironment,
+                                     derau dan tekstur prosedural (kayu, dll.), jalan hanya saat terlihat
+  js/ui.js                           menu ponsel, tab, jam buka WIB, formulir pesan mode contoh
+tumpu/                               web gym (lihat tumpu/README.md)
+kafe/
+  index.html, css/kafe.css
+  js/model.js                        cangkir, tatakan, sendok, biji kopi, teko, uap (shader), gambar latte (kanvas)
+  js/hero.js                         adegan hero yang digerakkan guliran
+  assets/                            favicon dan poster cadangan
+pizza/
+  index.html, css/pizza.css
+  js/model.js                        pizza 8 potong, topping, parutan keju, helai keju, tungku + api + bara
+  js/hero.js                         adegan hero (bloom di layar lebar)
+  js/menu.js                         harga per ukuran, gambar pizza mini (SVG), total pesanan
+  assets/                            favicon dan poster cadangan
+tools/tangkap.py                     tangkapan layar desktop/ponsel lewat WebKitGTK
+docs/tangkapan/                      hasil tangkapan layar
+```
+
+## Tentang 3D-nya
+
+- Semua model dan tekstur dibuat dengan kode: tidak ada model, foto, atau tekstur pihak ketiga.
+  Kayu, glasir keramik, crema, keju, saus, kerak, bata, dan lantai batu adalah derau
+  prosedural di kanvas.
+- Material PBR (`MeshPhysicalMaterial`: clearcoat untuk glasir dan saus, sheen untuk busa
+  dan daun basil, logam untuk sendok dan teko), cahaya lingkungan dari `RoomEnvironment`
+  lewat PMREM, bayangan lembut (PCF), tone mapping ACES.
+- Pizza "matang" lewat satu uniform (`uBake`) yang mencampur warna mentah ke tekstur matang.
+- Hemat daya: adegan baru dibuat saat mendekati layar, berhenti saat tidak terlihat atau
+  tab disembunyikan, pixel ratio dibatasi (1,5 di ponsel), bloom hanya di layar lebar.
+  "Kurangi gerakan" di sistem menghentikan gerak otomatis (adegan tetap mengikuti guliran).
+
+## Mengganti data contoh
+
+- Nomor WhatsApp: atribut `data-nomor-wa` di formulir (`kafe/index.html`, `pizza/index.html`).
+  Selama kosong, formulir hanya menampilkan **pratinjau** pesan dan tidak membuka WhatsApp.
+- Harga, menu, jam buka (`data-jam`), alamat: langsung di `index.html` masing-masing web.
+- Label "Proyek latihan" di paling atas tiap web: hapus elemen `.label-latihan` kalau
+  halaman dipakai untuk bisnis sungguhan.
+
+## Tangkapan layar
+
+Membuat ulang (butuh `python3-gi`, `gir1.2-webkit2-4.1`, `python3-gi-cairo`, `python3-pil`, Xvfb):
 
 ```bash
-cd tools/tiga && npm install && cd ../..
-xvfb-run -a python3 tools/render_3d.py
+xvfb-run -a -s "-screen 0 1920x1080x24" python3 tools/tangkap.py tugas.json
 ```
 
-## Ilustrasi vektor
-
-Semua gambar di halaman adalah **vektor (SVG)**. Tidak ada foto. Hero memakai
-ilustrasi atlet mengangkat barbel (cahaya tepi, arsiran, butiran, vinyet).
-
-- Ilustrasi dipakai di halaman sebagai `<symbol>` di awal `index.html`.
-- `tools/gambar_vektor.py` menggambar ulang ilustrasi atlet (`il-atlet`), interior
-  gym (`il-ruang`), dan rak halter (`il-rakhalter`), lalu mengekspor **semua** ilustrasi ke
-  `assets/ilustrasi/` sebagai file `.svg` mandiri, versi terang dan gelap, siap
-  dibuka di Figma, Illustrator, Inkscape, atau Canva.
-
-```bash
-python3 tools/gambar_vektor.py
-```
-
-### Kalau tetap ingin memakai foto
-
-Slot hero masih menerima foto. Taruh foto, olah, dan halaman otomatis memakainya
-di atas ilustrasi:
-
-```bash
-pip install pillow
-python3 tools/olah_foto.py foto-latihan.jpg hero
-```
-
-Kalau memakai foto Unsplash, cantumkan nama fotografernya.
-
-## Membuat satu file HTML
-
-```bash
-python3 tools/bundel.py
-```
-
-CSS, JS, dan foto (base64) ditanam ke `dist/tumpu.html`, sama seperti teknik
-`rangka.html` di video. `dist/tumpu-situs.zip` siap diunggah ke hosting statis
-(Netlify, Vercel, GitHub Pages).
-
-Huruf *Archivo* dimuat dari Google Fonts; tanpa internet halaman memakai huruf
-cadangan sistem.
+Format `tugas.json` dijelaskan di awal `tools/tangkap.py`. Poster cadangan dibuat dengan
+URL `?poster` (menyembunyikan teks, hanya adegan 3D).

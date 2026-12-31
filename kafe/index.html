@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embun Seduh · Kedai kopi (proyek latihan)</title>
+<meta name="description" content="Embun Seduh, kedai kopi fiktif di Bandung. Proyek latihan vibe coding: hero three.js, menu, jam buka, dan formulir pesan dalam mode contoh.">
+<meta name="theme-color" content="#1a110c">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/kafe.css">
+<script type="importmap">{"imports":{"three":"../shared/vendor/three/three.module.min.js","three/addons/":"../shared/vendor/three/addons/"}}</script>
+</head>
+<body>
+<a class="lewati" href="#utama">Langsung ke isi</a>
+<p class="label-latihan" role="note"><a href="../">&larr; Semua web</a> <b>Proyek latihan, bukan kafe sungguhan.</b> Nama, harga, alamat, dan kontak hanya contoh.</p>
+
+<header class="nav">
+  <div class="wadah nav-isi">
+    <a class="logo" href="#atas" aria-label="Embun Seduh, ke atas">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4c5 7 10 12.5 10 19a10 10 0 0 1-20 0C10 16.5 15 11 20 4Z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15 25c1.8 2.6 4.6 3.6 7.6 2.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Embun <i>Seduh</i></span>
+    </a>
+    <button class="nav-tombol" type="button" aria-expanded="false" aria-controls="menu-utama" data-menu-tombol><span></span><span></span><span class="sr">Menu</span></button>
+    <nav id="menu-utama" data-menu aria-label="Navigasi utama">
+      <a href="#menu">Menu</a>
+      <a href="#cerita">Cerita</a>
+      <a href="#jam">Jam buka</a>
+      <a href="#lokasi">Lokasi</a>
+      <a href="#tanya">Tanya</a>
+      <a class="tombol tombol-kecil" href="#pesan">Pesan ambil</a>
+    </nav>
+  </div>
+</header>
+
+<main id="utama">
+<!-- ============ HERO (digerakkan guliran) ============ -->
+<section class="hero" id="atas" data-hero-kafe>
+  <div class="hero-lengket">
+    <canvas class="hero-kanvas" aria-hidden="true"></canvas>
+    <img class="hero-poster" src="assets/poster-hero.jpg" alt="Cangkir latte hijau sage dengan gambar rosetta di atas meja kayu, biji kopi di sekitarnya" width="1600" height="900" decoding="async">
+    <div class="hero-lapisan" aria-hidden="true"></div>
+    <div class="wadah hero-isi">
+      <div class="hero-judul">
+        <p class="kicker">Kedai kopi kecil di Dago, Bandung</p>
+        <h1>Pelan-pelan,<br><em>biar embunnya</em><br>turun dulu.</h1>
+        <p class="hero-sub">Kopi dari kebun di lereng Jawa Barat, disangrai sendiri tiap Selasa, diseduh tanpa buru-buru.</p>
+        <div class="hero-aksi">
+          <a class="tombol" href="#menu">Lihat menu</a>
+          <a class="tombol tombol-garis" href="#pesan">Pesan untuk diambil</a>
+        </div>
+      </div>
+      <ol class="hero-langkah" aria-label="Cara secangkir latte dibuat">
+        <li data-langkah="0"><span>01</span><div><b>Espresso 18 gram</b>Ekstraksi 28 detik, crema cokelat keemasan.</div></li>
+        <li data-langkah="1"><span>02</span><div><b>Susu dituang pelan</b>Motif rosetta digambar tangan, bukan cetakan.</div></li>
+        <li data-langkah="2"><span>03</span><div><b>Disajikan hangat</b>Minum dalam lima menit pertama, saat aromanya paling penuh.</div></li>
+      </ol>
+      <div class="hero-gulir" aria-hidden="true"><span></span>Gulir untuk menuang</div>
+    </div>
+    <div class="hero-progres" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<div class="pita" aria-hidden="true">
+  <div class="pita-jalan">
+    <span>Espresso</span><span>Kopi susu gula aren</span><span>Seduh manual V60</span><span>Teh rempah</span><span>Roti panggang mentega</span><span>Kue pisang</span>
+    <span>Espresso</span><span>Kopi susu gula aren</span><span>Seduh manual V60</span><span>Teh rempah</span><span>Roti panggang mentega</span><span>Kue pisang</span>
+  </div>
+</div>
+
+<!-- ============ MENU ============ -->
+<section class="seksi" id="menu">
+  <div class="wadah">
+    <div class="kepala-seksi" data-muncul>
+      <p class="kicker">Menu</p>
+      <h2>Sedikit pilihan, <em>semuanya</em> dijaga.</h2>
+      <p class="catatan-harga">Harga di bawah adalah <b>contoh</b> untuk proyek latihan.</p>
+    </div>
+    <div class="tab-daftar" role="tablist" aria-label="Kategori menu">
+      <button type="button" role="tab" id="tab-kopi" aria-controls="panel-kopi" aria-selected="true">Kopi</button>
+      <button type="button" role="tab" id="tab-non" aria-controls="panel-non" aria-selected="false" tabindex="-1">Bukan kopi</button>
+      <button type="button" role="tab" id="tab-makan" aria-controls="panel-makan" aria-selected="false" tabindex="-1">Teman ngopi</button>
+    </div>
+    <div class="menu-panel" id="panel-kopi" role="tabpanel" aria-labelledby="tab-kopi">
+      <ul class="menu-daftar">
+        <li data-muncul><div><h3>Espresso</h3><p>Biji rumah, cokelat hitam dan gula merah.</p></div><span class="harga">Rp22.000</span></li>
+        <li data-muncul><div><h3>Latte Embun <small>favorit</small></h3><p>Espresso ganda, susu segar, motif rosetta.</p></div><span class="harga">Rp34.000</span></li>
+        <li data-muncul><div><h3>Kopi susu gula aren</h3><p>Gula aren cair buatan sendiri, es atau panas.</p></div><span class="harga">Rp28.000</span></li>
+        <li data-muncul><div><h3>Seduh manual V60</h3><p>Pilih dari tiga biji tunggal yang sedang ada.</p></div><span class="harga">Rp32.000</span></li>
+        <li data-muncul><div><h3>Cappuccino</h3><p>Busa lebih tebal, ditabur kayu manis kalau mau.</p></div><span class="harga">Rp32.000</span></li>
+        <li data-muncul><div><h3>Es kopi tonik</h3><p>Espresso di atas air tonik dan kulit jeruk.</p></div><span class="harga">Rp35.000</span></li>
+      </ul>
+    </div>
+    <div class="menu-panel" id="panel-non" role="tabpanel" aria-labelledby="tab-non" hidden>
+      <ul class="menu-daftar">
+        <li><div><h3>Teh rempah</h3><p>Teh hitam, jahe, kapulaga, sedikit susu.</p></div><span class="harga">Rp26.000</span></li>
+        <li><div><h3>Cokelat panas</h3><p>Cokelat 60 persen, tidak terlalu manis.</p></div><span class="harga">Rp30.000</span></li>
+        <li><div><h3>Matcha susu</h3><p>Diaduk dengan kocokan bambu.</p></div><span class="harga">Rp33.000</span></li>
+        <li><div><h3>Air jeruk peras</h3><p>Diperas saat dipesan.</p></div><span class="harga">Rp24.000</span></li>
+      </ul>
+    </div>
+    <div class="menu-panel" id="panel-makan" role="tabpanel" aria-labelledby="tab-makan" hidden>
+      <ul class="menu-daftar">
+        <li><div><h3>Roti panggang mentega</h3><p>Roti sourdough, mentega asin, madu hutan.</p></div><span class="harga">Rp27.000</span></li>
+        <li><div><h3>Kue pisang</h3><p>Dipanggang tiap pagi, potongan tebal.</p></div><span class="harga">Rp22.000</span></li>
+        <li><div><h3>Croissant keju</h3><p>Renyah di luar, lembut di dalam.</p></div><span class="harga">Rp29.000</span></li>
+        <li><div><h3>Nasi ayam sambal matah</h3><p>Hanya sampai pukul 14.00.</p></div><span class="harga">Rp42.000</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CERITA ============ -->
+<section class="seksi seksi-gelap" id="cerita">
+  <div class="wadah cerita">
+    <div class="cerita-teks" data-muncul>
+      <p class="kicker">Cerita</p>
+      <h2>Dari lereng gunung <em>ke meja kayu</em> ini.</h2>
+      <p>Embun Seduh dimulai dari satu mesin sangrai kecil di garasi. Sekarang kami menyangrai sekitar 30 kilogram seminggu, cukup untuk kedai ini saja, supaya biji yang kamu minum selalu berumur kurang dari tiga minggu.</p>
+      <p>Mejanya dari kayu bekas, cangkirnya dibuat perajin keramik setempat, dan musiknya pelan. Datang untuk bekerja, membaca, atau sekadar duduk.</p>
+    </div>
+    <ul class="angka" data-muncul>
+      <li><b>3</b><span>asal biji yang bergantian tiap bulan</span></li>
+      <li><b>92°C</b><span>suhu air untuk seduh manual</span></li>
+      <li><b>&lt;21</b><span>hari umur biji sejak disangrai</span></li>
+      <li><b>40</b><span>kursi, termasuk teras belakang</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ JAM & LOKASI ============ -->
+<section class="seksi" id="jam">
+  <div class="wadah jam-lokasi">
+    <div class="kartu-jam" data-muncul data-jam='{"0":["08:00","21:00"],"1":["07:00","21:00"],"2":["07:00","21:00"],"3":["07:00","21:00"],"4":["07:00","21:00"],"5":["07:00","22:00"],"6":["08:00","22:00"]}'>
+      <p class="kicker">Jam buka</p>
+      <h2>Buka setiap hari.</h2>
+      <p class="status-jam" data-status-jam>Memeriksa jam buka...</p>
+      <table>
+        <tr data-hari="1"><th>Senin</th><td>07.00 sampai 21.00</td></tr>
+        <tr data-hari="2"><th>Selasa</th><td>07.00 sampai 21.00</td></tr>
+        <tr data-hari="3"><th>Rabu</th><td>07.00 sampai 21.00</td></tr>
+        <tr data-hari="4"><th>Kamis</th><td>07.00 sampai 21.00</td></tr>
+        <tr data-hari="5"><th>Jumat</th><td>07.00 sampai 22.00</td></tr>
+        <tr data-hari="6"><th>Sabtu</th><td>08.00 sampai 22.00</td></tr>
+        <tr data-hari="0"><th>Minggu</th><td>08.00 sampai 21.00</td></tr>
+      </table>
+      <p class="kecil">Semua jam dalam WIB.</p>
+    </div>
+    <div class="kartu-lokasi" id="lokasi" data-muncul>
+      <svg class="peta" viewBox="0 0 400 260" aria-hidden="true">
+        <rect width="400" height="260" fill="#e7dccb"/>
+        <path d="M-10 190C80 170 120 120 210 118S350 70 410 40" fill="none" stroke="#f8f2e8" stroke-width="18"/>
+        <path d="M120 -10C130 70 150 140 130 270" fill="none" stroke="#f8f2e8" stroke-width="12"/>
+        <path d="M260 -10C250 90 280 180 300 270" fill="none" stroke="#f8f2e8" stroke-width="10"/>
+        <path d="M-10 60C90 80 200 40 410 120" fill="none" stroke="#f8f2e8" stroke-width="7"/>
+        <circle cx="70" cy="230" r="46" fill="#c9d2b8"/><circle cx="350" cy="210" r="34" fill="#c9d2b8"/>
+        <g transform="translate(212 112)"><circle r="26" fill="#8e9b7f" opacity=".25"/><path d="M0-26c9 12 16 20 16 30a16 16 0 0 1-32 0c0-10 7-18 16-30Z" fill="#1a110c"/><circle cy="4" r="6" fill="#f1e8da"/></g>
+      </svg>
+      <div>
+        <p class="kicker">Lokasi</p>
+        <h2>Jalan Contoh No. 12, Dago, Bandung</h2>
+        <p>Alamat ini hanya contoh. Parkir motor di depan, mobil di gang samping.</p>
+        <a class="tombol" href="https://www.google.com/maps/search/?api=1&amp;query=Dago%20Bandung" target="_blank" rel="noopener">Buka peta area</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="seksi" id="tanya">
+  <div class="wadah tanya">
+    <div class="kepala-seksi" data-muncul>
+      <p class="kicker">Tanya jawab</p>
+      <h2>Yang sering <em>ditanyakan</em>.</h2>
+    </div>
+    <div class="faq">
+      <details data-muncul><summary>Ada susu nabati?</summary><p>Ada susu oat dan susu almond, tambah Rp6.000 (harga contoh).</p></details>
+      <details data-muncul><summary>Boleh bekerja lama di sini?</summary><p>Boleh. Colokan ada di hampir semua meja, Wi-Fi gratis. Akhir pekan pukul 10.00 sampai 14.00 biasanya penuh.</p></details>
+      <details data-muncul><summary>Jual biji kopi untuk di rumah?</summary><p>Ya, kemasan 200 gram, bisa digiling sesuai alat seduhmu.</p></details>
+      <details data-muncul><summary>Bisa pesan untuk acara kantor?</summary><p>Bisa untuk 20 sampai 80 cangkir. Kabari minimal dua hari sebelumnya lewat formulir di bawah.</p></details>
+      <details data-muncul><summary>Hewan peliharaan boleh ikut?</summary><p>Boleh di teras belakang.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PESAN ============ -->
+<section class="seksi seksi-pesan" id="pesan">
+  <div class="wadah pesan">
+    <div data-muncul>
+      <p class="kicker">Pesan untuk diambil</p>
+      <h2>Pesan dulu, <em>langsung ambil</em>.</h2>
+      <p>Isi pesanan, pilih jam ambil, dan kami siapkan. Halaman ini dalam <b>mode contoh</b>: tombol kirim hanya menampilkan pratinjau pesan WhatsApp, tidak mengirim ke mana pun.</p>
+    </div>
+    <form class="formulir" data-pesan="pesanKafe" data-nomor-wa="" data-muncul>
+      <label>Nama<input name="nama" required autocomplete="name" placeholder="Nama kamu"></label>
+      <label>Minuman
+        <select name="minuman">
+          <option>Latte Embun</option><option>Kopi susu gula aren</option><option>Espresso</option><option>Seduh manual V60</option><option>Cappuccino</option><option>Teh rempah</option>
+        </select>
+      </label>
+      <div class="baris-2">
+        <label>Jumlah<input name="jumlah" type="number" min="1" max="20" value="1" required></label>
+        <label>Suhu<select name="suhu"><option>Panas</option><option>Es</option></select></label>
+      </div>
+      <label>Jam ambil<input name="jam" type="time" min="07:00" max="21:30" value="08:30" required></label>
+      <label>Catatan<textarea name="catatan" rows="2" placeholder="Misalnya: susu oat, kurang manis"></textarea></label>
+      <button class="tombol blok" type="submit">Kirim lewat WhatsApp</button>
+      <div class="pratinjau-wa" hidden><b>Mode contoh.</b> Pesan ini yang akan terkirim kalau nomor WhatsApp sudah diisi:<pre></pre></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="kaki">
+  <div class="wadah kaki-isi">
+    <span class="logo-kaki">Embun <i>Seduh</i></span>
+    <p>Kedai kopi fiktif untuk proyek latihan vibe coding. Model 3D dan teksturnya dibuat dengan kode (three.js).</p>
+    <p class="kecil">&copy; <span data-tahun>2026</span> · <a href="../">Semua web latihan</a></p>
+  </div>
+</footer>
+
+<script>
+  // Isi pesan WhatsApp dari formulir
+  window.pesanKafe = function (f) {
+    const d = new FormData(f);
+    return [
+      "Halo Embun Seduh, saya mau pesan untuk diambil:",
+      `${d.get("jumlah")}x ${d.get("minuman")} (${d.get("suhu").toLowerCase()})`,
+      `Diambil pukul ${d.get("jam")} WIB`,
+      d.get("catatan") ? `Catatan: ${d.get("catatan")}` : null,
+      `Atas nama ${d.get("nama")}`,
+    ].filter(Boolean).join("\n");
+  };
+</script>
+<script src="../shared/js/ui.js"></script>
+<script type="module" src="js/hero.js"></script>
+</body>
+</html>

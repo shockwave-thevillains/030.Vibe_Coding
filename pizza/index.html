@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bara Loyang · Pizza kayu bakar (proyek latihan)</title>
+<meta name="description" content="Bara Loyang, kedai pizza kayu bakar fiktif di Semarang. Proyek latihan vibe coding: pizza three.js yang dirakit saat digulir, menu, jam buka, dan formulir pesan dalam mode contoh.">
+<meta name="theme-color" content="#0d0907">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/pizza.css">
+<script type="importmap">{"imports":{"three":"../shared/vendor/three/three.module.min.js","three/addons/":"../shared/vendor/three/addons/"}}</script>
+</head>
+<body>
+<a class="lewati" href="#utama">Langsung ke isi</a>
+<p class="label-latihan" role="note"><a href="../">&larr; Semua web</a> <b>Proyek latihan, bukan kedai sungguhan.</b> Nama, harga, alamat, dan kontak hanya contoh.</p>
+
+<header class="nav">
+  <div class="wadah nav-isi">
+    <a class="logo" href="#atas" aria-label="Bara Loyang, ke atas">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3c4 6 9 9 9 17a9 9 0 0 1-18 0c0-4 2-7 4-9 0 3 1 5 3 6-1-6 0-10 2-14Z" fill="currentColor"/></svg>
+      <span>BARA<b>LOYANG</b></span>
+    </a>
+    <button class="nav-tombol" type="button" aria-expanded="false" aria-controls="menu-utama" data-menu-tombol><span></span><span></span><span class="sr">Menu</span></button>
+    <nav id="menu-utama" data-menu aria-label="Navigasi utama">
+      <a href="#menu">Menu</a>
+      <a href="#tungku">Tungku</a>
+      <a href="#jam">Jam buka</a>
+      <a href="#tanya">Tanya</a>
+      <a class="tombol tombol-kecil" href="#pesan">Pesan</a>
+    </nav>
+  </div>
+</header>
+
+<main id="utama">
+<!-- ============ HERO (pizza dirakit saat digulir) ============ -->
+<section class="hero" id="atas" data-hero-pizza>
+  <div class="hero-lengket">
+    <canvas class="hero-kanvas" aria-hidden="true"></canvas>
+    <img class="hero-poster" src="assets/poster-hero.jpg" alt="Pizza peperoni kayu bakar di atas sekop kayu, tungku menyala di belakang" width="1600" height="900" decoding="async">
+    <div class="hero-lapisan" aria-hidden="true"></div>
+    <div class="wadah hero-isi">
+      <div class="hero-judul">
+        <p class="kicker"><span class="titik"></span>Pizza kayu bakar · Semarang</p>
+        <h1>Bara kayu.<br>Loyang tipis.<br><span>90 detik.</span></h1>
+        <p class="hero-sub">Adonan difermentasi dua hari, dipanggang di tungku bata sampai pinggirannya bertotol hitam. Gulir untuk melihat satu pizza dibuat.</p>
+        <div class="hero-aksi">
+          <a class="tombol" href="#pesan">Pesan sekarang</a>
+          <a class="tombol tombol-garis" href="#menu">Lihat menu</a>
+        </div>
+      </div>
+      <div class="hero-tahap">
+        <p class="nomor-tahap"><b data-nomor-tahap>01</b><span>/06</span></p>
+        <ol aria-label="Cara satu pizza dibuat">
+          <li data-tahap="0"><b>Adonan</b>Difermentasi 48 jam, dibentangkan dengan tangan.</li>
+          <li data-tahap="1"><b>Saus</b>Tomat dimasak pelan dengan bawang putih dan oregano.</li>
+          <li data-tahap="2"><b>Keju</b>Mozarela segar diparut, meleleh rata.</li>
+          <li data-tahap="3"><b>Topping</b>Peperoni, jamur, zaitun hitam, daun basil.</li>
+          <li data-tahap="4"><b>Panggang</b>Sekitar 430°C di tungku kayu, kira-kira 90 detik.</li>
+          <li data-tahap="5"><b>Tarik</b>Ambil satu potong. Kejunya ikut.</li>
+        </ol>
+      </div>
+      <div class="hero-gulir" aria-hidden="true">Gulir <span></span></div>
+    </div>
+    <div class="hero-progres" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<!-- ============ MENU ============ -->
+<section class="seksi" id="menu">
+  <div class="wadah">
+    <div class="kepala-seksi" data-muncul>
+      <p class="kicker">Menu</p>
+      <h2>Enam pizza.<br><span>Tidak lebih.</span></h2>
+      <div class="pilih-ukuran" role="radiogroup" aria-label="Ukuran pizza">
+        <button type="button" role="radio" aria-checked="true" data-ukuran="kecil">Kecil · 25 cm</button>
+        <button type="button" role="radio" aria-checked="false" data-ukuran="besar">Besar · 33 cm</button>
+      </div>
+      <p class="catatan-harga">Semua harga adalah <b>contoh</b> untuk proyek latihan.</p>
+    </div>
+    <ul class="kartu-menu">
+      <li data-muncul data-pizza="margherita" data-harga="62000,89000"><div class="gambar-pizza" data-topping="basil"></div><h3>Margherita Bara</h3><p>Saus tomat, mozarela, basil, minyak zaitun.</p><span class="harga"></span></li>
+      <li data-muncul data-pizza="peperoni" data-harga="78000,109000"><div class="gambar-pizza" data-topping="peperoni"></div><h3>Peperoni Pedas <small>terlaris</small></h3><p>Peperoni sapi, cabai rawit kering, madu.</p><span class="harga"></span></li>
+      <li data-muncul data-pizza="jamur" data-harga="74000,104000"><div class="gambar-pizza" data-topping="jamur"></div><h3>Jamur Tiga Rasa</h3><p>Jamur kancing, tiram, shiitake, bawang putih panggang.</p><span class="harga"></span></li>
+      <li data-muncul data-pizza="sapi" data-harga="85000,119000"><div class="gambar-pizza" data-topping="sapi"></div><h3>Sapi Lada Hitam</h3><p>Irisan sapi, bawang bombai, lada hitam kasar.</p><span class="harga"></span></li>
+      <li data-muncul data-pizza="keju" data-harga="80000,112000"><div class="gambar-pizza" data-topping="keju"></div><h3>Empat Keju</h3><p>Mozarela, cheddar, parmesan, keju biru.</p><span class="harga"></span></li>
+      <li data-muncul data-pizza="matah" data-harga="76000,106000"><div class="gambar-pizza" data-topping="matah"></div><h3>Ayam Sambal Matah</h3><p>Ayam panggang, sambal matah segar setelah keluar tungku.</p><span class="harga"></span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ TUNGKU ============ -->
+<section class="seksi seksi-bara" id="tungku">
+  <div class="wadah">
+    <div class="kepala-seksi" data-muncul>
+      <p class="kicker">Tungku</p>
+      <h2>Panasnya yang <span>membuat bedanya.</span></h2>
+      <p>Tungku bata kami dinyalakan pukul sembilan pagi dengan kayu rambutan kering. Butuh dua jam sampai lantainya cukup panas untuk memanggang adonan setipis ini.</p>
+    </div>
+    <ul class="angka">
+      <li data-muncul><b>48<small>jam</small></b><span>fermentasi adonan di suhu dingin</span></li>
+      <li data-muncul><b>430<small>°C</small></b><span>suhu lantai tungku saat memanggang</span></li>
+      <li data-muncul><b>90<small>detik</small></b><span>dari masuk tungku sampai di meja</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ JAM & LOKASI ============ -->
+<section class="seksi" id="jam">
+  <div class="wadah jam-lokasi">
+    <div class="kartu" data-muncul data-jam='{"0":["12:00","22:00"],"2":["16:00","22:00"],"3":["16:00","22:00"],"4":["16:00","22:00"],"5":["16:00","23:00"],"6":["12:00","23:00"]}'>
+      <p class="kicker">Jam buka</p>
+      <h2>Tungku menyala sore.</h2>
+      <p class="status-jam" data-status-jam>Memeriksa jam buka...</p>
+      <table>
+        <tr data-hari="1"><th>Senin</th><td>Tutup, tungku dibersihkan</td></tr>
+        <tr data-hari="2"><th>Selasa</th><td>16.00 sampai 22.00</td></tr>
+        <tr data-hari="3"><th>Rabu</th><td>16.00 sampai 22.00</td></tr>
+        <tr data-hari="4"><th>Kamis</th><td>16.00 sampai 22.00</td></tr>
+        <tr data-hari="5"><th>Jumat</th><td>16.00 sampai 23.00</td></tr>
+        <tr data-hari="6"><th>Sabtu</th><td>12.00 sampai 23.00</td></tr>
+        <tr data-hari="0"><th>Minggu</th><td>12.00 sampai 22.00</td></tr>
+      </table>
+      <p class="kecil">Semua jam dalam WIB. Pesanan terakhir 30 menit sebelum tutup.</p>
+    </div>
+    <div class="kartu kartu-lokasi" id="lokasi" data-muncul>
+      <svg class="peta" viewBox="0 0 400 260" aria-hidden="true">
+        <rect width="400" height="260" fill="#1d1714"/>
+        <g fill="none" stroke="#2f2622" stroke-width="2">
+          <path d="M0 40H400M0 100H400M0 170H400M0 230H400M60 0V260M150 0V260M250 0V260M340 0V260"/>
+        </g>
+        <path d="M-10 210C90 190 150 130 230 130S350 90 410 70" fill="none" stroke="#3b302a" stroke-width="16"/>
+        <path d="M200 -10C190 80 215 170 205 270" fill="none" stroke="#3b302a" stroke-width="10"/>
+        <g transform="translate(222 128)"><circle r="30" fill="#ff6a1a" opacity=".18"/><circle r="16" fill="#ff6a1a" opacity=".35"/><circle r="7" fill="#ff6a1a"/></g>
+      </svg>
+      <div>
+        <p class="kicker">Lokasi</p>
+        <h2>Jalan Contoh No. 7, Semarang</h2>
+        <p>Alamat ini hanya contoh. Antar dalam radius 5 km, ambil sendiri lebih cepat.</p>
+        <a class="tombol" href="https://www.google.com/maps/search/?api=1&amp;query=Semarang" target="_blank" rel="noopener">Buka peta area</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="seksi" id="tanya">
+  <div class="wadah tanya">
+    <div class="kepala-seksi" data-muncul>
+      <p class="kicker">Tanya jawab</p>
+      <h2>Sebelum <span>memesan.</span></h2>
+    </div>
+    <div class="faq">
+      <details data-muncul><summary>Kenapa pinggirannya ada totol hitam?</summary><p>Itu tanda dipanggang di suhu sangat tinggi, bukan gosong. Rasanya sedikit pahit-manis, khas pizza kayu bakar.</p></details>
+      <details data-muncul><summary>Semua bahan halal?</summary><p>Peperoni dan sapi kami dari daging sapi. Di halaman latihan ini belum ada sertifikat apa pun, jadi jangan jadikan acuan.</p></details>
+      <details data-muncul><summary>Berapa lama pesanan siap?</summary><p>Sekitar 10 sampai 15 menit untuk ambil sendiri, tergantung antrean tungku.</p></details>
+      <details data-muncul><summary>Bisa setengah-setengah?</summary><p>Bisa untuk ukuran besar, harga mengikuti pizza yang lebih mahal.</p></details>
+      <details data-muncul><summary>Ada pilihan tanpa daging?</summary><p>Margherita Bara, Jamur Tiga Rasa, dan Empat Keju.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PESAN ============ -->
+<section class="seksi seksi-pesan" id="pesan">
+  <div class="wadah pesan">
+    <div data-muncul>
+      <p class="kicker">Pesan</p>
+      <h2>Satu loyang, <span>langsung dari bara.</span></h2>
+      <p>Halaman ini dalam <b>mode contoh</b>: tombol kirim hanya menampilkan pratinjau pesan WhatsApp dan total harga contoh, tidak mengirim ke mana pun.</p>
+    </div>
+    <form class="formulir" data-pesan="pesanPizza" data-nomor-wa="" data-muncul>
+      <label>Nama<input name="nama" required autocomplete="name" placeholder="Nama kamu"></label>
+      <label>Pizza
+        <select name="pizza" data-pilih-pizza></select>
+      </label>
+      <div class="baris-2">
+        <label>Ukuran<select name="ukuran"><option value="0">Kecil 25 cm</option><option value="1">Besar 33 cm</option></select></label>
+        <label>Jumlah<input name="jumlah" type="number" min="1" max="10" value="1" required></label>
+      </div>
+      <fieldset class="pilihan">
+        <legend>Cara terima</legend>
+        <label><input type="radio" name="cara" value="Ambil sendiri" checked> Ambil sendiri</label>
+        <label><input type="radio" name="cara" value="Diantar"> Diantar</label>
+      </fieldset>
+      <label>Jam<input name="jam" type="time" min="12:00" max="22:30" value="19:00" required></label>
+      <label>Catatan<textarea name="catatan" rows="2" placeholder="Misalnya: tanpa zaitun"></textarea></label>
+      <p class="total">Total contoh <b data-total>Rp0</b></p>
+      <button class="tombol blok" type="submit">Kirim lewat WhatsApp</button>
+      <div class="pratinjau-wa" hidden><b>Mode contoh.</b> Pesan ini yang akan terkirim kalau nomor WhatsApp sudah diisi:<pre></pre></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="kaki">
+  <div class="wadah kaki-isi">
+    <span class="logo-kaki">BARA<b>LOYANG</b></span>
+    <p>Kedai pizza fiktif untuk proyek latihan vibe coding. Pizza 3D, tungku, dan teksturnya dibuat dengan kode (three.js).</p>
+    <p class="kecil">&copy; <span data-tahun>2026</span> · <a href="../">Semua web latihan</a></p>
+  </div>
+</footer>
+
+<script src="js/menu.js"></script>
+<script src="../shared/js/ui.js"></script>
+<script type="module" src="js/hero.js"></script>
+</body>
+</html>
