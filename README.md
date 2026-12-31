@@ -7,8 +7,8 @@ Semua merek, harga, alamat, dan kontak adalah **contoh** (bisnis fiktif).
 | Web | Folder | Isi singkat |
 |---|---|---|
 | **TUMPU** (gym, Yogyakarta) | [`tumpu/`](tumpu/) | Replika landing page gym dari video TikTok. Gaya sketsa, three.js garis, halter dirakit saat digulir. Bedahnya di [`tumpu/ANALISA.md`](tumpu/ANALISA.md). |
-| **Embun Seduh** (kedai kopi, Bandung) | [`kafe/`](kafe/) | Hero three.js: cangkir keramik di meja kayu. Saat digulir, teko susu masuk, susu dituang, dan gambar rosetta terbentuk di permukaan latte. |
-| **Bara Loyang** (pizza kayu bakar, Semarang) | [`pizza/`](pizza/) | Hero three.js: bola adonan dibentangkan, saus, keju jatuh lalu meleleh, topping, dipanggang di depan tungku menyala, lalu satu potong ditarik dengan helai keju. |
+| **Embun Seduh** (kedai kopi, Bandung) | [`kafe/`](kafe/) | Hero three.js: cangkir keramik di meja kayu; saat digulir susu dituang dan rosetta terbentuk. Lalu pita 7 benda 3D, menu dengan panel detail dan catatan rasa, "Empat langkah" lengket yang mengganti benda 3D, racik kopi dengan grafik radar, sudut kedai (ilustrasi), langganan dan kartu stempel, acara dan kelas, ulasan contoh, jam buka dengan garis waktu, FAQ, dan keranjang pesanan. |
+| **Bara Loyang** (pizza kayu bakar, Semarang) | [`pizza/`](pizza/) | Hero three.js: adonan dibentangkan, saus, keju meleleh, topping, dipanggang di depan tungku, lalu satu potong ditarik dengan helai keju. Lalu pita 8 bahan 3D, menu dengan laci detail, racik pizza 3D (topping muncul dan hilang), satu hari di tungku, paket dan Kartu Bara, acara, ulasan contoh, jam buka dan zona antar, FAQ, dan keranjang dengan ongkir. |
 
 ![Halaman awal](docs/tangkapan/awal-desktop.jpg)
 
@@ -46,18 +46,26 @@ shared/
   vendor/three/                      three.js 0.172.0 (MIT) + sebagian addons, dipakai bersama
   js/dasar.js                        renderer "foto" (ACES, sRGB, bayangan lembut), RoomEnvironment,
                                      derau dan tekstur prosedural (kayu, dll.), jalan hanya saat terlihat
-  js/ui.js                           menu ponsel, tab, jam buka WIB, formulir pesan mode contoh
+  js/ui.js                           menu ponsel, tab, jam buka WIB + garis waktu, teks yang menyala saat digulir,
+                                     penanda menu aktif, tombol ke atas, riak tombol, formulir mode contoh
+  js/etalase.js                      etalase benda 3D kecil: satu kanvas tetap, gambar per kotak [data-benda] (scissor),
+                                     seret untuk memutar, berhenti saat tidak ada yang bergerak
+  js/keranjang.js                    keranjang pesanan (tombol data-tambah), total, jumlah di navigasi
 tumpu/                               web gym (lihat tumpu/README.md)
 kafe/
   index.html, css/kafe.css
   js/model.js                        cangkir, tatakan, sendok, biji kopi, teko, uap (shader), gambar latte (kanvas)
   js/hero.js                         adegan hero yang digerakkan guliran
+  js/benda.js                        benda etalase: biji, penggiling, V60, croissant, es kopi susu, kantong, teko
+  js/halaman.js                      detail menu, langkah lengket, racik kopi (radar), angka berjalan
   assets/                            favicon dan poster cadangan
 pizza/
   index.html, css/pizza.css
   js/model.js                        pizza 8 potong, topping, parutan keju, helai keju, tungku + api + bara
   js/hero.js                         adegan hero (bloom di layar lebar)
-  js/menu.js                         harga per ukuran, gambar pizza mini (SVG), total pesanan
+  js/menu.js                         harga per ukuran, gambar pizza mini (SVG)
+  js/benda.js                        bahan etalase: tomat, basil, mozarela, cabai, minyak zaitun, sekop, kotak, potongan
+  js/halaman.js                      tambah ke keranjang, laci detail, racik pizza 3D, satu hari di tungku, ongkir
   assets/                            favicon dan poster cadangan
 tools/tangkap.py                     tangkapan layar desktop/ponsel lewat WebKitGTK
 docs/tangkapan/                      hasil tangkapan layar
@@ -80,6 +88,7 @@ docs/tangkapan/                      hasil tangkapan layar
 
 - Nomor WhatsApp: atribut `data-nomor-wa` di formulir (`kafe/index.html`, `pizza/index.html`).
   Selama kosong, formulir hanya menampilkan **pratinjau** pesan dan tidak membuka WhatsApp.
+- Ulasan di kedua web adalah **contoh** (nama dan kalimat fiktif) dan diberi label begitu di halaman.
 - Harga, menu, jam buka (`data-jam`), alamat: langsung di `index.html` masing-masing web.
 - Label "Proyek latihan" di paling atas tiap web: hapus elemen `.label-latihan` kalau
   halaman dipakai untuk bisnis sungguhan.

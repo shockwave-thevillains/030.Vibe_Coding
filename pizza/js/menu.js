@@ -7,6 +7,7 @@
   const data = kartu.map((k) => ({
     id: k.getAttribute("data-pizza"),
     nama: k.querySelector("h3").firstChild.textContent.trim(),
+    kartu: k,
     harga: k.getAttribute("data-harga").split(",").map(Number),
   }));
 
@@ -55,35 +56,7 @@
     el.innerHTML = s + "</svg>";
   });
 
-  // ---- formulir ----
-  const form = document.querySelector("form[data-pesan]");
-  if (!form) return;
-  const pilih = form.querySelector("[data-pilih-pizza]");
-  data.forEach((d, i) => { const o = document.createElement("option"); o.value = i; o.textContent = d.nama; pilih.appendChild(o); });
-  const totalEl = form.querySelector("[data-total]");
-  const hitung = () => {
-    const d = data[Number(form.pizza.value)], u = Number(form.ukuran.value), n = Math.max(1, Number(form.jumlah.value) || 1);
-    const ongkir = form.cara.value === "Diantar" ? 10000 : 0;
-    const total = d.harga[u] * n + ongkir;
-    totalEl.textContent = rupiah(total) + (ongkir ? " (termasuk ongkir contoh Rp10.000)" : "");
-    return { d, u, n, total };
-  };
-  form.addEventListener("input", hitung);
-  form.addEventListener("change", hitung);
-  hitung();
-  // klik "pesan" dari kartu menu mengisi formulir
-  kartu.forEach((k, i) => k.addEventListener("click", () => { pilih.value = i; form.ukuran.value = ukuran; hitung(); }));
-
-  window.pesanPizza = function () {
-    const { d, u, n, total } = hitung();
-    const f = new FormData(form);
-    return [
-      "Halo Bara Loyang, saya mau pesan:",
-      `${n}x ${d.nama} (${u ? "besar 33 cm" : "kecil 25 cm"})`,
-      `${f.get("cara")}, pukul ${f.get("jam")} WIB`,
-      f.get("catatan") ? `Catatan: ${f.get("catatan")}` : null,
-      `Total contoh: ${rupiah(total)}`,
-      `Atas nama ${f.get("nama")}`,
-    ].filter(Boolean).join("\n");
-  };
+  // ukuran aktif dipakai tombol "Tambah" di kartu (lihat halaman.js)
+  window.ukuranPizza = () => ukuran;
+  window.dataPizza = (id) => data.find((d) => d.id === id);
 })();

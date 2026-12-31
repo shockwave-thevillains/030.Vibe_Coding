@@ -13,6 +13,7 @@ tugas.json berisi daftar:
 - gulir: angka 0..1 = bagian dari tinggi halaman, ">#id" = gulir ke elemen, atau piksel (int > 1)
 - potong: [x, y, w, h] dalam piksel CSS (opsional)
 - webgl: false untuk menguji tampilan cadangan tanpa WebGL (opsional)
+- js: skrip yang dijalankan setelah halaman dimuat, sebelum digulir (opsional), misalnya klik tombol
 """
 import functools
 import http.server
@@ -74,6 +75,8 @@ def main():
                 js = f"window.scrollTo({{top: (document.documentElement.scrollHeight - innerHeight) * {float(gulir)}, behavior:'instant'}});"
             else:
                 js = f"window.scrollTo({{top: {int(gulir)}, behavior:'instant'}});"
+            if t.get("js"):
+                js = t["js"] + ";" + js
             # matikan animasi "muncul" supaya tangkapan tidak kosong
             js += "document.querySelectorAll('[data-muncul]').forEach(e=>e.classList.add('tampak'));"
             wv.run_javascript(js, None, None, None)
