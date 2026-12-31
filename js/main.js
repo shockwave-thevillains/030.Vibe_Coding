@@ -4,7 +4,9 @@
 
   /* ---------- Pengaturan: ganti sebelum dipakai sungguhan ---------- */
   var KONFIG = {
-    nomorWa: "6281200000000",        // nomor contoh, format internasional tanpa "+"
+    // Kosong = mode contoh: formulir hanya menampilkan pratinjau pesan.
+    // Isi dengan nomor asli, format internasional tanpa "+", contoh "6281234567890".
+    nomorWa: "",
     namaGym: "Tumpu",
     zonaWaktu: "Asia/Jakarta",
     // jam buka per hari (0 = Minggu). [buka, tutup] dalam jam desimal
@@ -221,7 +223,13 @@
       if (jenis === "pulih") baris.push("Saya mau tanya soal sesi pemulihan.");
       if (form.pesan.value.trim()) baris.push(form.pesan.value.trim());
       if (form.kontak.value.trim()) baris.push("Kontak saya: " + form.kontak.value.trim());
-      window.open(urlWa(baris.join("\n")), "_blank", "noopener");
+      var teks = baris.join("\n");
+      if (!KONFIG.nomorWa) {
+        $("#pratinjau-teks", form).textContent = teks;
+        $("#pratinjau-wa", form).hidden = false;
+        return;
+      }
+      window.open(urlWa(teks), "_blank", "noopener");
     });
   }
 
@@ -235,6 +243,12 @@
   muncul();
   jamBuka();
   formWa();
+
+  // kalau nomor asli sudah diisi, sesuaikan catatan di bawah tombol kirim
+  if (KONFIG.nomorWa) {
+    var cat = $("#form-catatan");
+    if (cat) cat.textContent = "Tombol ini membuka WhatsApp dengan pesan yang sudah terisi. Tidak ada data yang kami simpan di halaman ini.";
+  }
 
   // dipakai uji otomatis (tools/uji.js)
   window.__tumpu = { urlWa: urlWa, waktuWib: waktuWib, fmt: fmt, KONFIG: KONFIG };

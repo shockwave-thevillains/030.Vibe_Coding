@@ -28,8 +28,12 @@ tapi merek, teks, dan ilustrasinya orisinal: **TUMPU**, gym fiktif di Yogyakarta
 
 Semua nama, harga, jadwal, alamat, dan kontak adalah **contoh**.
 
-1. Nomor WhatsApp dan jam buka: ubah `KONFIG` di awal `js/main.js`
-   (`nomorWa` ditulis format internasional tanpa `+`, contoh `6281234567890`).
+1. Nomor WhatsApp dan jam buka: ubah `KONFIG` di awal `js/main.js`.
+   Selama `nomorWa` kosong, halaman berjalan dalam **mode contoh**: formulir hanya
+   menampilkan pratinjau pesan dan tidak membuka WhatsApp. Isi dengan nomor asli
+   (format internasional tanpa `+`, contoh `6281234567890`) untuk mengaktifkannya.
+4. Label "Proyek latihan, bukan gym sungguhan" di paling atas: hapus elemen
+   `.label-latihan` di `index.html` kalau halaman dipakai untuk bisnis sungguhan.
 2. Teks dan harga: ubah langsung di `index.html`.
 3. Warna: ubah variabel `--hitam`, `--kertas`, `--aksen` di awal `css/style.css`.
 

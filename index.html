@@ -395,6 +395,8 @@
 
 <a class="lewati" href="#utama">Langsung ke isi</a>
 
+<p class="label-latihan" role="note"><b>Proyek latihan, bukan gym sungguhan.</b> Nama, nomor, alamat, dan harga hanya contoh.</p>
+
 <!-- ============ NAVIGASI ============ -->
 <header class="nav" id="atas">
   <div class="nav-dekor" aria-hidden="true">
@@ -681,7 +683,11 @@
         <label><span id="label-pesan">Ada pertanyaan?</span><textarea name="pesan" rows="3" placeholder="Contoh: Ada tempat parkir motor?"></textarea></label>
         <p class="form-galat" id="form-galat" role="alert" hidden>Isi nama dulu ya, supaya kami tahu menyapa siapa.</p>
         <button class="tombol tombol-aksen blok" type="submit">Kirim lewat WhatsApp <svg><use href="#i-panah"/></svg></button>
-        <p class="kecil">Tombol ini membuka WhatsApp dengan pesan yang sudah terisi. Tidak ada data yang kami simpan di halaman ini.</p>
+        <p class="kecil" id="form-catatan">Mode contoh: tombol ini hanya menampilkan pesan yang akan terkirim, tidak membuka WhatsApp. Tidak ada data yang disimpan.</p>
+        <div class="pratinjau-wa" id="pratinjau-wa" hidden>
+          <span class="kecil">Pratinjau pesan WhatsApp</span>
+          <pre id="pratinjau-teks"></pre>
+        </div>
       </div>
     </form>
   </div>
