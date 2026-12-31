@@ -103,7 +103,7 @@ def main():
     gi.require_version("WebKit2", "4.1")
     from gi.repository import GLib, Gtk, WebKit2
 
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Penangan, directory=str(SUMBER)))
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Penangan, directory=str(AKAR)))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     win = Gtk.OffscreenWindow()
     wv = WebKit2.WebView()
@@ -118,7 +118,7 @@ def main():
 
     GLib.timeout_add(300, cek)
     GLib.timeout_add(60000, Gtk.main_quit)
-    wv.load_uri(f"http://127.0.0.1:{srv.server_address[1]}/render.html")
+    wv.load_uri(f"http://127.0.0.1:{srv.server_address[1]}/tools/tiga/render.html")
     Gtk.main()
     srv.shutdown()
     if not HASIL:

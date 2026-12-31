@@ -30,6 +30,9 @@ def main() -> None:
 
     html = html.replace('<link rel="stylesheet" href="css/style.css">', f"<style>\n{css}\n</style>")
     html = html.replace('<script src="js/main.js"></script>', f"<script>\n{js}\n</script>")
+    # three.js langsung tidak ikut di file tunggal (modul dan ~700 kB pustaka):
+    # di sini benda 3D tampil sebagai SVG hasil render three.js
+    html = html.replace('\n<script type="module" src="js/tiga.js"></script>', "")
 
     # foto: tanam sebagai base64 kalau filenya ada, kosongkan kalau tidak
     def ganti_foto(m: re.Match) -> str:

@@ -1,0 +1,1 @@
+three.js 0.172.0 (MIT), disalin dari paket npm three@0.172.0: build/three.module.min.js dan build/three.core.min.js.

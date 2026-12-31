@@ -395,3 +395,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .pita-ubin .benda-3d { position: absolute; left: 12px; right: 12px; top: 10px; bottom: 48px; width: calc(100% - 24px); height: calc(100% - 58px); }
 .paket-gambar { position: relative; }
 .paket-gambar .benda-3d { position: absolute; left: 12px; top: 12px; width: calc(100% - 24px); height: calc(100% - 24px); max-width: none; }
+
+/* ---------- three.js langsung ---------- */
+.kanvas-3d { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 45; }
+.tiga-aktif .hidup-3d { opacity: 0; animation: none; cursor: grab; touch-action: pan-y; }
+.tiga-aktif .hidup-3d:active { cursor: grabbing; }
+.tiga-aktif .pita-ubin:hover .hidup-3d, .tiga-aktif .paket-panel:hover .hidup-3d { transform: none; filter: none; }

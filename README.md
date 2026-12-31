@@ -19,8 +19,9 @@ tapi merek, teks, dan ilustrasinya orisinal: **TUMPU**, gym fiktif di Yogyakarta
 | `js/main.js` | Barcode kartu, slot foto, pita berjalan, menu ponsel, scroll-spy, teks menebal saat digulir, jam buka WIB, formulir WhatsApp |
 | `tools/gambar_vektor.py` | Gambar ilustrasi interior gym dan rak halter, ekspor semua ilustrasi ke `assets/ilustrasi/*.svg` |
 | `assets/ilustrasi/` | Semua ilustrasi sebagai file SVG mandiri (terang dan gelap) |
-| `tools/tiga/`, `tools/render_3d.py` | Model 3D three.js dan perender ke SVG |
-| `assets/3d/` | Hasil render 3D (SVG) |
+| `js/tiga.js`, `js/benda3d.js`, `js/vendor/three/` | Benda 3D three.js langsung di halaman |
+| `tools/tiga/`, `tools/render_3d.py` | Perender SVG cadangan dari model yang sama |
+| `assets/3d/` | SVG cadangan (tanpa WebGL, `file://`, dan file tunggal) |
 | `favicon.svg`, `assets/ikon/`, `site.webmanifest` | Ikon tab browser, ikon layar utama ponsel |
 | `tools/olah_foto.py` | Opsional: olah foto jadi hitam-putih, kontras, digelapkan, dipotong |
 | `tools/bundel.py` | Gabungkan semuanya jadi satu file `dist/tumpu.html` + `dist/tumpu-situs.zip` |
@@ -40,20 +41,39 @@ Semua nama, harga, jadwal, alamat, dan kontak adalah **contoh**.
 2. Teks dan harga: ubah langsung di `index.html`.
 3. Warna: ubah variabel `--hitam`, `--kertas`, `--aksen` di awal `css/style.css`.
 
-## Benda 3D (three.js, dirender jadi SVG)
+## Benda 3D (three.js langsung)
 
 Benda di pita atas dan di kartu paket (kartu anggota, gelang loker, kettlebell,
-foam roller, piringan, halter) dimodelkan dengan **three.js** di
-`tools/tiga/benda.js`, lalu dirender dengan `SVGRenderer` menjadi file vektor di
-`assets/3d/`. Garis yang tampak (siluet dan lipatan) dihitung sendiri, dan sisi
-gelap diberi arsiran supaya mirip gambar teknik. Halaman tidak memuat three.js
-sama sekali: yang tampil hanya SVG, jadi ringan di ponsel dan tetap jalan di file
-tunggal. Gerak melayang dan miring saat disentuh kursor memakai CSS, dan berhenti
-kalau pengguna memilih "kurangi gerakan".
+foam roller, piringan, halter) adalah **model three.js yang hidup di halaman**:
+bergoyang pelan, bisa diseret untuk diputar, dan sedikit membesar saat disentuh
+kursor. Gayanya sketsa: shader sendiri (bidang terang, arsiran di sisi gelap),
+garis tepi, dan siluet hitam, dengan aksen merah tua.
+
+- `js/benda3d.js`: model semua benda (dipakai halaman dan perender SVG).
+- `js/tiga.js`: satu `WebGLRenderer` bersama di satu kanvas, tiap kotak digambar
+  di posisinya sendiri (scissor). Baru dibuat saat kotak 3D pertama terlihat,
+  hanya menggambar yang terlihat, pixel ratio dibatasi 1,5 untuk ponsel.
+  "Kurangi gerakan" di sistem membuat benda diam kecuali diseret.
+- `js/vendor/three/`: three.js **0.172.0** (MIT) disalin ke repo, jadi tidak
+  bergantung pada CDN.
+
+**Cadangan SVG.** Kalau WebGL tidak ada, atau halaman dibuka langsung sebagai file
+(`file://`, browser memblokir modul JavaScript di sana), benda tampil sebagai SVG
+hasil render three.js di `assets/3d/`. Untuk melihat versi 3D di komputer sendiri,
+jalankan server kecil lalu buka `http://localhost:8000`:
+
+```bash
+python3 -m http.server 8000
+```
+
+File tunggal `dist/tumpu.html` juga memakai cadangan SVG, karena menanam three.js
+(sekitar 700 kB) akan membuatnya hampir dua kali lebih besar.
+
+Membuat ulang SVG cadangan (butuh WebKitGTK: python3-gi, gir1.2-webkit2-4.1):
 
 ```bash
 cd tools/tiga && npm install && cd ../..
-xvfb-run -a python3 tools/render_3d.py      # butuh WebKitGTK (python3-gi, gir1.2-webkit2-4.1)
+xvfb-run -a python3 tools/render_3d.py
 ```
 
 ## Ilustrasi vektor
