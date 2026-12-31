@@ -8,7 +8,7 @@ Pakai:
     python3 tools/olah_foto.py FOTO_ASLI.jpg hero      # -> assets/foto/hero.jpg
     python3 tools/olah_foto.py FOTO_ASLI.jpg pita --gelap 0.75
 
-Slot yang dipakai index.html: hero (rasio 4:5), pita (rasio 23:20).
+Slot yang dipakai index.html: hero (rasio 4:5). Slot pita kini ilustrasi vektor.
 Butuh Pillow (pip install pillow).
 """
 import argparse

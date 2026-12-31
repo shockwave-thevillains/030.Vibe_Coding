@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 260" style="color:#121212;background:#f4f1ea;--latar-il:#f4f1ea;--aksen-il:#e0531f;--arsir:url(#arsir);--arsir-rapat:url(#arsir-rapat)"><defs><pattern id="arsir" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#121212" stroke-width="1.1"/></pattern><pattern id="arsir-rapat" width="3.5" height="3.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3.5" stroke="#121212" stroke-width=".9"/></pattern></defs><rect width="100%" height="100%" fill="#f4f1ea"/>
+      <g fill="none" stroke="#121212" stroke-width="1.6" stroke-linejoin="round">
+        <rect x="72" y="22" width="14" height="210" style="fill:#f4f1ea"/>
+        <rect x="254" y="22" width="14" height="210" style="fill:#f4f1ea"/>
+        <path d="M72 22 h196 v12 h-196z" style="fill:url(#arsir)"/>
+        <path d="M50 232 h80 M232 232 h80"/>
+        <path d="M58 232 v-8 h64 v8 M240 232 v-8 h64 v8"/>
+        <g style="fill:#121212" stroke="none">
+          <circle cx="79" cy="60" r="1.8"/><circle cx="79" cy="80" r="1.8"/><circle cx="79" cy="100" r="1.8"/><circle cx="79" cy="120" r="1.8"/><circle cx="79" cy="140" r="1.8"/><circle cx="79" cy="160" r="1.8"/><circle cx="79" cy="180" r="1.8"/><circle cx="79" cy="200" r="1.8"/>
+          <circle cx="261" cy="60" r="1.8"/><circle cx="261" cy="80" r="1.8"/><circle cx="261" cy="100" r="1.8"/><circle cx="261" cy="120" r="1.8"/><circle cx="261" cy="140" r="1.8"/><circle cx="261" cy="160" r="1.8"/><circle cx="261" cy="180" r="1.8"/><circle cx="261" cy="200" r="1.8"/>
+        </g>
+        <path d="M86 106 h10 v8 h-10 M254 106 h-10 v8 h10"/>
+        <path d="M6 104 H334" stroke-width="3"/>
+        <rect x="22" y="56" width="16" height="100" rx="4" style="fill:#f4f1ea"/>
+        <rect x="38" y="66" width="12" height="80" rx="3" style="fill:url(#arsir)"/>
+        <rect x="302" y="56" width="16" height="100" rx="4" style="fill:#f4f1ea"/>
+        <rect x="290" y="66" width="12" height="80" rx="3" style="fill:url(#arsir)"/>
+        <rect x="140" y="150" width="60" height="16" rx="3" style="fill:#e0531f"/>
+        <path d="M150 166 v40 M190 166 v40 M136 206 h68"/>
+      </g>
+    </svg>

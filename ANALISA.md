@@ -228,8 +228,9 @@ Pemetaan teknik RANGKA → TUMPU:
 | Teknik di RANGKA | Di replika TUMPU |
 |---|---|
 | Satu file HTML dengan aset base64 | `tools/bundel.py` → `dist/tumpu.html` + `dist/tumpu-situs.zip` |
-| `terang.py` / `foto2.py` (olah foto) | `tools/olah_foto.py` (hitam-putih, kontras, gelapkan, potong) |
-| `ikon.py` (gambar ikon) | Ilustrasi & ikon ditulis sebagai `<symbol>` SVG di `index.html`, arsiran lewat `<pattern>` |
+| Foto hitam-putih di hero dan pita | Diganti ilustrasi vektor: interior gym perspektif satu titik (`il-ruang`) dan rak halter (`il-rakhalter`) |
+| `ikon.py` (gambar ikon lewat skrip) | `tools/gambar_vektor.py` menggambar ilustrasi lewat skrip dan mengekspor semuanya ke `assets/ilustrasi/*.svg` |
+| `terang.py` / `foto2.py` (olah foto) | `tools/olah_foto.py`, opsional kalau ingin memakai foto |
 | Kartu harga + lingkaran putus-putus berputar | `.harga-kartu`, `.ikon-cincin` (animasi `rotate` saat hover) |
 | Pita ilustrasi | `.pita` (marquee CSS, berhenti saat hover) |
 | Teks menebal saat digulir | `js/main.js` → `revealWords()` |
@@ -240,8 +241,7 @@ Pemetaan teknik RANGKA → TUMPU:
 
 Catatan jujur tentang replika:
 
-- **Foto belum ada.** Akses unduh ke Unsplash tidak tersedia dari lingkungan kerja
-  saya, jadi slot foto memakai latar ilustrasi sementara. Taruh foto sendiri
-  (atau foto Unsplash, cantumkan kreditnya) di `assets/foto/`, olah dengan
-  `tools/olah_foto.py`, dan halaman otomatis memakainya.
+- **Tanpa foto.** Semua gambar di replika adalah ilustrasi vektor buatan sendiri, jadi
+  tidak ada urusan lisensi foto. Slot hero tetap bisa diisi foto lewat
+  `tools/olah_foto.py` bila diinginkan.
 - Nomor WhatsApp, alamat, dan harga adalah **contoh**.

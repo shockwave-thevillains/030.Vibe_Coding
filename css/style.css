@@ -113,7 +113,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .foto.ada { background-size: cover; background-position: center; }
 .foto.ada::before { display: none; }
-.foto.ada .foto-cadangan { display: none; }
+.foto.ada .foto-cadangan, .foto.ada .hero-ilustrasi { display: none; }
+.hero-ilustrasi {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  color: #b9b4a8; --arsir: url(#arsir-terang); --arsir-rapat: url(#arsir-terang); --latar-il: #161616; --aksen-il: var(--aksen);
+}
+.hero-foto:not(.ada) { background: #161616; }
+.hero-foto:not(.ada)::before { display: none; }
 .foto-cadangan {
   position: absolute; right: -8%; top: 6%; width: 74%; opacity: .28;
   color: #d8d4ca; --arsir: url(#arsir-terang); --arsir-rapat: url(#arsir-terang); --latar-il: #1b1b1b; --aksen-il: var(--aksen);

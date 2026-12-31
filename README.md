@@ -17,7 +17,9 @@ tapi merek, teks, dan ilustrasinya orisinal: **TUMPU**, gym fiktif di Yogyakarta
 | `index.html` | Halaman + pustaka ilustrasi SVG (`<symbol>`, pola arsiran) |
 | `css/style.css` | Sistem desain (hitam, kertas, oranye), tata letak, responsif |
 | `js/main.js` | Barcode kartu, slot foto, pita berjalan, menu ponsel, scroll-spy, teks menebal saat digulir, jam buka WIB, formulir WhatsApp |
-| `tools/olah_foto.py` | Olah foto jadi hitam-putih, kontras, digelapkan, dipotong per slot |
+| `tools/gambar_vektor.py` | Gambar ilustrasi interior gym dan rak halter, ekspor semua ilustrasi ke `assets/ilustrasi/*.svg` |
+| `assets/ilustrasi/` | Semua ilustrasi sebagai file SVG mandiri (terang dan gelap) |
+| `tools/olah_foto.py` | Opsional: olah foto jadi hitam-putih, kontras, digelapkan, dipotong |
 | `tools/bundel.py` | Gabungkan semuanya jadi satu file `dist/tumpu.html` + `dist/tumpu-situs.zip` |
 | `dist/` | Hasil bundel terakhir (satu file, siap dikirim atau di-hosting) |
 | `docs/tangkapan/` | Tangkapan layar desktop (1366 px) dan ponsel (390 px) |
@@ -31,20 +33,32 @@ Semua nama, harga, jadwal, alamat, dan kontak adalah **contoh**.
 2. Teks dan harga: ubah langsung di `index.html`.
 3. Warna: ubah variabel `--hitam`, `--kertas`, `--aksen` di awal `css/style.css`.
 
-## Menambahkan foto
+## Ilustrasi vektor
 
-Halaman sudah punya dua slot foto (`hero` dan `pita`). Selama fotonya belum ada,
-slot menampilkan latar gelap dengan ilustrasi halter. Untuk memasang foto:
+Semua gambar di halaman adalah **ilustrasi vektor (SVG)** bergaya gambar teknik,
+termasuk interior gym di hero dan rak halter di pita. Tidak ada foto.
+
+- Ilustrasi dipakai di halaman sebagai `<symbol>` di awal `index.html`.
+- `tools/gambar_vektor.py` menggambar ulang ilustrasi interior gym (`il-ruang`) dan
+  rak halter (`il-rakhalter`), lalu mengekspor **semua** ilustrasi ke
+  `assets/ilustrasi/` sebagai file `.svg` mandiri, versi terang dan gelap, siap
+  dibuka di Figma, Illustrator, Inkscape, atau Canva.
+
+```bash
+python3 tools/gambar_vektor.py
+```
+
+### Kalau tetap ingin memakai foto
+
+Slot hero masih menerima foto. Taruh foto, olah, dan halaman otomatis memakainya
+di atas ilustrasi:
 
 ```bash
 pip install pillow
 python3 tools/olah_foto.py foto-latihan.jpg hero
-python3 tools/olah_foto.py foto-rak.jpg pita --gelap 0.75
 ```
 
-Hasilnya tersimpan di `assets/foto/` dan otomatis dipakai halaman. Kalau memakai
-foto Unsplash, kredit "Foto: Unsplash" di footer muncul sendiri; cantumkan juga nama
-fotografernya bila memungkinkan.
+Kalau memakai foto Unsplash, cantumkan nama fotografernya.
 
 ## Membuat satu file HTML
 
